@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلباتي</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f7f4;color:#1c2a22}
+header{background:#1f8a4c;color:#fff;padding:16px}
+header h1{margin:0 0 4px;font-size:20px}
+.wrap{max-width:720px;margin:0 auto;padding:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.card{background:#fff;border:1px solid #dfe8e2;border-radius:12px;padding:12px}
+.stat b{display:block;font-size:22px}
+form{display:grid;gap:8px}
+input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #cfd9d3}
+button{background:#1f8a4c;color:#fff;border:0;cursor:pointer}
+button.light{background:#e8f3ec;color:#1f6b3d}
+.order{margin-top:10px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{padding:3px 8px;border-radius:8px;background:#fdf1d8;color:#7a5200;font-size:13px}
+.tag.paid{background:#dff3e6;color:#1f6b3d}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>طلباتي</h1><div>إدارة طلبات صفحتك بسهولة</div></div></header>
+<div class="wrap">
+  <div class="stats">
+    <div class="card stat">عدد الطلبات<b id="sCount">0</b></div>
+    <div class="card stat">المبيعات المدفوعة (د.ع)<b id="sPaid">0</b></div>
+  </div>
+  <form class="card" id="f">
+    <input id="name" placeholder="اسم الزبون" required>
+    <input id="phone" placeholder="رقم الهاتف" inputmode="tel" required>
+    <input id="item" placeholder="المنتج" required>
+    <input id="price" placeholder="السعر بالدينار" inputmode="numeric" required>
+    <button type="submit">إضافة الطلب</button>
+  </form>
+  <div id="list"></div>
+</div>
+<script>
+var orders;
+try { orders = JSON.parse(localStorage.getItem('orders') || '[]'); } catch (e) { orders = []; }
+var statuses = ['جديد', 'قيد التجهيز', 'تم التوصيل'];
+
+function save() {
+  try { localStorage.setItem('orders', JSON.stringify(orders)); } catch (e) {}
+  render();
+}
+
+function el(tag, text, cls) {
+  var e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function render() {
+  var paidSum = 0;
+  orders.forEach(function (o) { if (o.paid) paidSum += o.price; });
+  document.getElementById('sCount').textContent = orders.length;
+  document.getElementById('sPaid').textContent = paidSum.toLocaleString('en-US');
+
+  var list = document.getElementById('list');
+  list.innerHTML = '';
+  orders.forEach(function (o, i) {
+    var d = el('div', undefined, 'card order');
+    d.appendChild(el('b', o.name + ' - ' + o.item));
+    d.appendChild(el('div', o.phone + ' | ' + o.price.toLocaleString('en-US') + ' د.ع'));
+
+    var tags = el('div', undefined, 'row');
+    tags.appendChild(el('span', o.paid ? 'مدفوعة' : 'بانتظار الدفع', 'tag' + (o.paid ? ' paid' : '')));
+    tags.appendChild(el('span', o.status, 'tag paid'));
+    d.appendChild(tags);
+
+    var btns = el('div', undefined, 'row');
+    var b1 = el('button', o.paid ? 'إلغاء الدفع' : 'تأكيد الدفع يدوياً', 'light');
+    b1.onclick = function () { orders[i].paid = !orders[i].paid; save(); };
+    var b2 = el('button', 'تغيير الحالة', 'light');
+    b2.onclick = function () {
+      var n = (statuses.indexOf(orders[i].status) + 1) % statuses.length;
+      orders[i].status = statuses[n];
+      save();
+    };
+    var b3 = el('button', 'فاتورة تسديد (قريباً)', 'light');
+    b3.onclick = function () { alert('الربط مع تسديد سيضاف لاحقاً'); };
+    var b4 = el('button', 'حذف', 'light');
+    b4.onclick = function () { if (confirm('حذف الطلب؟')) { orders.splice(i, 1); save(); } };
+    btns.appendChild(b1);
+    btns.appendChild(b2);
+    btns.appendChild(b3);
+    btns.appendChild(b4);
+    d.appendChild(btns);
+    list.appendChild(d);
+  });
+}
+
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var price = parseInt(document.getElementById('price').value.replace(/[^0-9]/g, ''), 10);
+  if (!price) { alert('اكتب السعر بالأرقام'); return; }
+  orders.unshift({
+    name: document.getElementById('name').value,
+    phone: document.getElementById('phone').value,
+    item: document.getElementById('item').value,
+    price: price,
+    paid: false,
+    status: 'جديد'
+  });
+  this.reset();
+  save();
+});
+
+render();
+</script>
+</body>
+</html>
