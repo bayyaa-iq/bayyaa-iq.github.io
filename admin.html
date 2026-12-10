@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>طلباتي - لوحة الإدارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0c1411);--card:light-dark(#fff,#131e1a);--ink:light-dark(#10201a,#e6efe9);--mute:light-dark(#5d6f67,#93a59c);--line:light-dark(#e1e9e4,#22322b);--g:#0f7a55;--g2:light-dark(#e3f3ec,#163328);--red:#c43d3d;--amber:#b7791f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--g);color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:var(--g2);color:var(--g)}
+input,select{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--card);font-size:16px;width:100%}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0f7a5566;outline-offset:2px}
+.hidden{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+main{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,40px) 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.center{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login{width:100%;max-width:380px;display:grid;gap:12px}
+.login h1{margin:0;font-size:28px}.login p{margin:0;color:var(--mute)}
+.msg{font-size:14px;padding:10px 12px;border-radius:10px;background:#c43d3d18;color:var(--red)}
+#loading{font-size:18px;color:var(--mute)}
+</style>
+<div id="loading" class="center">جارِ التحميل…</div>
+<div id="loginBox" class="center hidden">
+  <form class="login card" id="loginForm">
+    <h1>لوحة الإدارة</h1>
+    <p>للمدير فقط. سجّل دخول بحسابك.</p>
+    <input id="lEmail" type="email" placeholder="البريد الإلكتروني" required dir="ltr" autocomplete="email">
+    <input id="lPass" type="password" placeholder="كلمة المرور" required dir="ltr" autocomplete="current-password">
+    <div id="lMsg" class="msg hidden"></div>
+    <button class="btn">دخول</button>
+  </form>
+</div>
+<div id="denied" class="center hidden">
+  <div class="card login"><h1>ما عندك صلاحية</h1><p id="deniedTxt">هذا الحساب مو حساب المدير.</p><button class="btn ghost" id="out2">تسجيل خروج</button></div>
+</div>
+
+<style>
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.head h1{margin:0;font-size:32px;line-height:1.1}
+.head .who{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.stat .k{font-size:14px;color:var(--mute)}.stat .v{font-size:clamp(24px,3vw,34px);font-weight:800}.stat .s{font-size:13px;color:var(--mute)}
+.stat.hl{background:var(--g);color:#fff;border-color:var(--g)}.stat.hl .k,.stat.hl .s{color:#ffffffcc}
+.card h3{margin:0 0 4px;font-size:18px}.card .sub{color:var(--mute);font-size:14px;margin-bottom:12px}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+.chart{display:flex;align-items:flex-end;gap:3px;height:180px;direction:ltr;border-bottom:1px solid var(--line)}
+.day{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%;position:relative}
+.day span{flex:1;border-radius:3px 3px 0 0;min-height:0}
+.day .o{background:var(--g)}.day .u{background:var(--amber)}
+.day:hover{background:var(--g2)}
+.axis{display:flex;justify-content:space-between;direction:ltr;font-size:12px;color:var(--mute);margin-top:6px}
+#tip{font-size:13px;color:var(--mute);min-height:20px;margin-top:6px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.toolbar input{flex:2 1 220px}.toolbar select{flex:1 1 160px;width:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;color:var(--mute);font-weight:500;text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.num{white-space:nowrap;font-weight:700}
+.mute{color:var(--mute);font-size:13px}
+.h{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.h-g{background:var(--g2);color:var(--g)}.h-y{background:#b7791f22;color:var(--amber)}.h-r{background:#c43d3d1a;color:var(--red)}
+.trial{font-size:13px;white-space:nowrap}
+.empty{text-align:center;padding:40px;color:var(--mute)}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}}
+.perms{display:flex;gap:8px;flex-wrap:wrap}
+.perms label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:14px;min-height:38px;background:var(--card)}
+.perms label:has(input:checked){background:var(--g2);border-color:var(--g);color:var(--g);font-weight:700}
+.perms input{width:16px;height:16px;min-height:0;accent-color:var(--g)}
+.perms label.off{opacity:.5;cursor:not-allowed}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.hiddenv{color:var(--mute);font-size:13px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#10201a;color:#fff;padding:12px 20px;border-radius:12px;z-index:60}
+</style>
+<main id="dash" class="hidden">
+  <div class="head"><div><h1>لوحة الإدارة</h1><div class="who" id="who"></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="refresh">تحديث</button><a class="btn ghost" href="app.html">المنصة</a><button class="btn ghost" id="out">خروج</button></div></div>
+  <div class="stats" id="stats"></div>
+  <div class="card">
+    <h3>النشاط خلال آخر 30 يوم</h3><div class="sub">مرّر على أي يوم حتى تشوف أرقامه</div>
+    <div class="legend"><span><i style="background:var(--g)"></i>طلبات</span><span><i style="background:var(--amber)"></i>متاجر جديدة</span></div>
+    <div class="chart" id="chart"></div><div class="axis" id="axis"></div><div id="tip"></div>
+  </div>
+  <div class="toolbar">
+    <input id="q" placeholder="ابحث بالبريد أو اسم المتجر…">
+    <select id="hf"><option value="all">كل المتاجر</option><option value="g">🟢 نشط</option><option value="y">🟡 متوقف</option><option value="r">🔴 ما بدأ</option></select>
+    <button class="btn ghost" id="copyEmails">نسخ الإيميلات</button>
+  </div>
+  <div class="card" id="list"></div>
+  <div class="card" style="margin-top:14px" id="teamCard">
+    <h3>فريق الإدارة</h3><div class="sub" id="teamSub"></div>
+    <form id="addForm" class="hidden" style="margin:0 0 10px;display:grid;gap:10px">
+      <div class="toolbar" style="margin:0"><input id="newEmail" type="email" dir="ltr" placeholder="بريد الموظف" required><button class="btn">إضافة موظف</button></div>
+      <div class="perms" id="newPerms"></div>
+    </form>
+    <div id="team"></div>
+  </div>
+</main>
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const SUPABASE_URL = "https://ganqulwswgtnbiymytmz.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_abIIpkrHozF_Eazf-36tqw_6gxfPHpA";
+const TRIAL_DAYS = 14;
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => Number(n||0).toLocaleString("en-US") + " د.ع";
+const DAY = 86400000;
+const daysAgo = d => d ? Math.floor((Date.now() - new Date(d)) / DAY) : null;
+const ago = d => { const n = daysAgo(d); if (n === null) return "—"; if (n === 0) return "اليوم"; if (n === 1) return "أمس"; return "قبل " + n + " يوم"; };
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.remove("hidden"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.add("hidden"),2500); }
+const show = id => { ["loading","loginBox","denied","dash"].forEach(x => $("#"+x).classList.toggle("hidden", x !== id)); };
+
+const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+let stores = [], daily = [], user = null, role = null, perms = [], team = [];
+const PERMS = {stores:"يشوف المتاجر", sales:"يشوف المبيعات", subs:"يدير الاشتراكات", team:"يدير الموظفين"};
+const can = p => perms.includes(p);
+const permBoxes = (sel, dis, name) => Object.entries(PERMS).map(([k,t]) => {
+  const off = dis || (k === "team" && role !== "owner");
+  return `<label class="${off ? "off" : ""}"><input type="checkbox" value="${k}" data-g="${name}" ${sel.includes(k) ? "checked" : ""} ${off ? "disabled" : ""}>${t}</label>`; }).join("");
+
+function health(s){
+  if (!s.orders_count) return "r";
+  return daysAgo(s.last_order) <= 2 ? "g" : "y";
+}
+const HL = {g:["h-g","🟢 نشط"], y:["h-y","🟡 متوقف"], r:["h-r","🔴 ما بدأ"]};
+
+async function boot(){
+  const { data } = await sb.auth.getSession();
+  user = data.session?.user || null;
+  if (!user) return show("loginBox");
+  const { data: me, error } = await sb.rpc("my_admin");
+  role = me?.role || null; perms = me?.perms || [];
+  if (error || !role) { $("#deniedTxt").textContent = "الحساب " + user.email + " مو حساب المدير." + (error ? " (" + error.message + ")" : ""); return show("denied"); }
+  $("#who").textContent = "مسجّل باسم " + user.email + (role === "owner" ? " · المالك" : " · موظف");
+  $("#addForm").classList.toggle("hidden", !can("team"));
+  $("#newPerms").innerHTML = permBoxes([], false, "new");
+  $("#copyEmails").classList.toggle("hidden", !can("stores"));
+  $("#teamSub").textContent = can("team") ? "الموظف لازم يسوي حساب بالمنصة أولاً، بعدها تضيفه هنا ببريده وتختار صلاحياته. أي موظف يشوف الأرقام العامة والرسم البياني." : "إدارة الموظفين حسب الصلاحية.";
+  await load();
+  show("dash");
+}
+
+async function load(){
+  const [a, b, c] = await Promise.all([sb.rpc("admin_stores"), sb.rpc("admin_daily"), sb.rpc("admin_team")]);
+  if (a.error || b.error) { toast("خطأ بالتحميل: " + (a.error || b.error).message); return; }
+  stores = a.data || []; daily = b.data || []; team = c.data || [];
+  render();
+}
+
+function render(){
+  const total = stores.length;
+  const active = stores.filter(s => health(s) === "g").length;
+  const new7 = stores.filter(s => daysAgo(s.signed_up) < 7).length;
+  const orders = stores.reduce((t,s) => t + Number(s.orders_count), 0);
+  const orders7 = stores.reduce((t,s) => t + Number(s.orders_7d), 0);
+  const sales = stores.reduce((t,s) => t + Number(s.total_sales), 0);
+  $("#stats").innerHTML = `
+    <div class="card stat hl"><div class="k">المتاجر النشطة</div><div class="v">${active} / ${total}</div><div class="s">سجّلوا طلب خلال آخر يومين</div></div>
+    <div class="card stat"><div class="k">متاجر جديدة</div><div class="v">${new7}</div><div class="s">خلال آخر 7 أيام</div></div>
+    <div class="card stat"><div class="k">كل الطلبات</div><div class="v">${orders}</div><div class="s">${orders7} خلال آخر 7 أيام</div></div>
+    <div class="card stat"><div class="k">مبيعات المتاجر عبر المنصة</div><div class="v" style="font-size:clamp(20px,2.4vw,28px);white-space:nowrap">${can("sales") ? money(sales) : '<span class="hiddenv">ما عندك صلاحية</span>'}</div><div class="s">بدون الملغي</div></div>`;
+
+  const max = Math.max(1, ...daily.map(d => Math.max(Number(d.orders), Number(d.signups))));
+  $("#chart").innerHTML = daily.map((d,i) => `<div class="day" data-i="${i}"><span class="o" style="height:${Number(d.orders)/max*100}%"></span><span class="u" style="height:${Number(d.signups)/max*100}%"></span></div>`).join("");
+  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("ar-IQ-u-nu-latn", {day:"numeric", month:"short"});
+  $("#axis").innerHTML = daily.length ? `<span>${fmt(daily[0].day)}</span><span>${fmt(daily[14]?.day || daily[0].day)}</span><span>اليوم</span>` : "";
+  $("#tip").textContent = "";
+  renderList(); renderTeam();
+}
+
+function renderTeam(){
+  $("#team").innerHTML = team.map(t => {
+    const owner = t.role === "owner";
+    const editable = can("team") && !owner && t.user_id !== user.id && (role === "owner" || !(t.perms || []).includes("team"));
+    const chips = owner ? '<span class="mute">كل الصلاحيات</span>'
+      : editable ? `<div class="perms">${permBoxes(t.perms || [], false, t.user_id)}</div>`
+      : `<div class="perms">${(t.perms || []).length ? t.perms.map(p => `<span class="h h-g">${PERMS[p] || p}</span>`).join("") : '<span class="mute">يشوف الأرقام العامة فقط</span>'}</div>`;
+    return `<div class="trow"><div style="display:grid;gap:6px"><div><b dir="ltr">${esc(t.email)}</b> <span class="h ${owner ? "h-g" : "h-y"}">${owner ? "المالك" : "موظف"}</span> <span class="mute">أُضيف ${ago(t.added_at)}</span></div>${chips}</div>
+    ${editable ? `<button class="btn ghost" data-rm="${esc(t.user_id)}" style="color:var(--red)">حذف</button>` : ""}</div>`; }).join("");
+}
+
+function filtered(){
+  const q = $("#q").value.trim().toLowerCase(), hf = $("#hf").value;
+  return stores.filter(s => (hf === "all" || health(s) === hf) && (!q || (String(s.email) + " " + String(s.store_name || "")).toLowerCase().includes(q)));
+}
+
+function renderList(){
+  const list = filtered();
+  if (!list.length) { $("#list").innerHTML = `<div class="empty">${stores.length ? "ما في متاجر بهذا البحث" : "ما في متاجر بعد"}</div>`; return; }
+  $("#list").innerHTML = `<table class="stack"><thead><tr><th>المتجر</th><th>الحالة</th><th>الطلبات</th><th>آخر 7 أيام</th><th>آخر طلب</th><th>آخر دخول</th><th>التجربة</th><th>المبيعات</th></tr></thead><tbody>
+  ${list.map(s => { const h = health(s), left = TRIAL_DAYS - daysAgo(s.signed_up);
+    return `<tr>
+      <td data-l="المتجر">${can("stores") ? `<b>${esc(s.store_name || "بدون اسم")}</b><div class="mute" dir="ltr" style="text-align:right">${esc(s.email)}</div>` : '<span class="hiddenv">مخفي</span>'}</td>
+      <td data-l="الحالة"><span class="h ${HL[h][0]}">${HL[h][1]}</span></td>
+      <td data-l="الطلبات" class="num">${Number(s.orders_count)}</td>
+      <td data-l="آخر 7 أيام" class="num">${Number(s.orders_7d)}</td>
+      <td data-l="آخر طلب" class="mute">${ago(s.last_order)}</td>
+      <td data-l="آخر دخول" class="mute">${ago(s.last_sign_in)}</td>
+      <td data-l="التجربة" class="trial">${left > 0 ? "باقي " + left + " يوم" : '<span class="h h-r">انتهت</span>'}<div class="mute">سجّل ${ago(s.signed_up)}</div></td>
+      <td data-l="المبيعات" class="num">${s.total_sales == null ? '<span class="hiddenv">مخفي</span>' : money(s.total_sales)}</td></tr>`; }).join("")}
+  </tbody></table>`;
+}
+
+$("#loginForm").onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await sb.auth.signInWithPassword({ email: $("#lEmail").value.trim(), password: $("#lPass").value });
+  if (error) { const m=$("#lMsg"); m.textContent = /Invalid login/i.test(error.message) ? "البريد أو كلمة المرور غير صحيحة" : error.message; m.classList.remove("hidden"); return; }
+  show("loading"); boot();
+};
+const logout = async () => { await sb.auth.signOut(); show("loginBox"); };
+$("#out").onclick = logout; $("#out2").onclick = logout;
+$("#refresh").onclick = async () => { await load(); toast("تم التحديث"); };
+$("#addForm").onsubmit = async e => {
+  e.preventDefault();
+  const chosen = [...document.querySelectorAll('input[data-g="new"]:checked')].map(i => i.value);
+  const { error } = await sb.rpc("admin_add", { p_email: $("#newEmail").value, p_perms: chosen });
+  if (error) return toast(ERR(error));
+  $("#newEmail").value = ""; toast("تمت إضافة الموظف"); load();
+};
+const ERR = e => { const m = e.message || "";
+  if (/no_user/.test(m)) return "ما لقينا حساب بهذا البريد. خلي الموظف يسوي حساب بالمنصة أولاً";
+  if (/already/.test(m)) return "هذا الشخص موجود أصلاً بالفريق";
+  if (/owner_only/.test(m)) return "هذي الصلاحية يغيّرها المالك فقط";
+  if (/no_permission/.test(m)) return "ما عندك صلاحية إدارة الموظفين";
+  return "صار خطأ: " + m; };
+$("#team").addEventListener("change", async e => {
+  const box = e.target.closest('input[type=checkbox]'); if (!box) return;
+  const uid = box.dataset.g;
+  const chosen = [...document.querySelectorAll(`input[data-g="${uid}"]:checked`)].map(i => i.value);
+  const { error } = await sb.rpc("admin_set_perms", { p_user: uid, p_perms: chosen });
+  if (error) { toast(ERR(error)); return load(); }
+  const t = team.find(x => x.user_id === uid); if (t) t.perms = chosen;
+  toast("تم حفظ الصلاحيات");
+});
+$("#team").addEventListener("click", async e => {
+  const b = e.target.closest("[data-rm]"); if (!b) return;
+  if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "متأكد؟ اضغط مرة ثانية"; return; }
+  const { error } = await sb.rpc("admin_remove", { p_user: b.dataset.rm });
+  if (error) return toast(ERR(error));
+  toast("تم حذف الموظف"); load();
+});
+$("#q").oninput = renderList; $("#hf").onchange = renderList;
+$("#copyEmails").onclick = async () => {
+  const t = filtered().map(s => s.email).join("\n");
+  try { await navigator.clipboard.writeText(t); toast("تم نسخ " + filtered().length + " إيميل"); } catch (e) { toast("ما قدرنا ننسخ"); }
+};
+$("#chart").addEventListener("mouseover", e => {
+  const d = daily[e.target.closest(".day")?.dataset.i]; if (!d) return;
+  $("#tip").textContent = new Date(d.day + "T12:00:00").toLocaleDateString("ar-IQ-u-nu-latn", {weekday:"long", day:"numeric", month:"long"}) + ": " + d.orders + " طلب، " + d.signups + " متجر جديد";
+});
+
+if (!sb) $("#loading").textContent = "تعذر تحميل المكتبة، تأكد من الإنترنت وحدّث الصفحة.";
+else boot().catch(e => { console.error(e); show("loginBox"); });
+}
+</script>
+</body>
+</html>
