@@ -86,6 +86,17 @@ td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .perms label.off{opacity:.5;cursor:not-allowed}
 .trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .hiddenv{color:var(--mute);font-size:13px}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .box{background:var(--card);border-radius:16px;width:100%;max-width:480px;padding:22px;display:grid;gap:14px}
+.modal h2{margin:0;font-size:22px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts label{border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;display:grid;gap:2px}
+.opts label:has(input:checked){border-color:var(--g);background:var(--g2);color:var(--g);font-weight:700}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts small{color:var(--mute);font-size:12px}
+.fl{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.sb{font-size:13px;white-space:nowrap}
+.act{min-height:36px;padding:6px 12px;font-size:14px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#10201a;color:#fff;padding:12px 20px;border-radius:12px;z-index:60}
 </style>
 <main id="dash" class="hidden">
@@ -103,6 +114,10 @@ td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
     <button class="btn ghost" id="copyEmails">نسخ الإيميلات</button>
   </div>
   <div class="card" id="list"></div>
+  <div class="card hidden" style="margin-top:14px" id="payCard">
+    <h3>سجل الدفعات</h3><div class="sub" id="paySub"></div>
+    <div id="pays"></div>
+  </div>
   <div class="card" style="margin-top:14px" id="teamCard">
     <h3>فريق الإدارة</h3><div class="sub" id="teamSub"></div>
     <form id="addForm" class="hidden" style="margin:0 0 10px;display:grid;gap:10px">
@@ -112,6 +127,7 @@ td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
     <div id="team"></div>
   </div>
 </main>
+<div id="modal" class="modal hidden"><form class="box" id="extForm"></form></div>
 <div id="toast" class="toast hidden"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -131,7 +147,15 @@ function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.remove("
 const show = id => { ["loading","loginBox","denied","dash"].forEach(x => $("#"+x).classList.toggle("hidden", x !== id)); };
 
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-let stores = [], daily = [], user = null, role = null, perms = [], team = [];
+let stores = [], daily = [], user = null, role = null, perms = [], team = [], pays = [];
+const PRICES = {monthly:15000, yearly:150000};
+const PLAN_T = {trial:"تجربة", monthly:"شهري", yearly:"سنوي", custom:"مخصص", owner:"المالك"};
+function subOf(s){
+  const t = s.trial_ends ? new Date(s.trial_ends).getTime() : 0, p = s.paid_until ? new Date(s.paid_until).getTime() : 0;
+  const ends = Math.max(t, p), now = Date.now();
+  return {active: ends > now, trial: p <= now, days: Math.max(0, Math.ceil((ends - now) / DAY)), ends: new Date(ends), owner: s.plan === "owner"};
+}
+const fmtDay = d => new Date(d).toLocaleDateString("ar-IQ-u-nu-latn", {day:"numeric", month:"short", year:"numeric"});
 const PERMS = {stores:"يشوف المتاجر", sales:"يشوف المبيعات", subs:"يدير الاشتراكات", team:"يدير الموظفين"};
 const can = p => perms.includes(p);
 const permBoxes = (sel, dis, name) => Object.entries(PERMS).map(([k,t]) => {
@@ -164,6 +188,7 @@ async function load(){
   const [a, b, c] = await Promise.all([sb.rpc("admin_stores"), sb.rpc("admin_daily"), sb.rpc("admin_team")]);
   if (a.error || b.error) { toast("خطأ بالتحميل: " + (a.error || b.error).message); return; }
   stores = a.data || []; daily = b.data || []; team = c.data || [];
+  if (can("sales") || can("subs")) { const r = await sb.rpc("admin_payments"); pays = r.data || []; }
   render();
 }
 
@@ -174,9 +199,13 @@ function render(){
   const orders = stores.reduce((t,s) => t + Number(s.orders_count), 0);
   const orders7 = stores.reduce((t,s) => t + Number(s.orders_7d), 0);
   const sales = stores.reduce((t,s) => t + Number(s.total_sales), 0);
+  const subs = stores.map(subOf);
+  const paid = subs.filter(x => x.active && !x.trial && !x.owner).length;
+  const onTrial = subs.filter(x => x.active && x.trial && !x.owner).length;
+  const expired = subs.filter(x => !x.active).length;
   $("#stats").innerHTML = `
     <div class="card stat hl"><div class="k">المتاجر النشطة</div><div class="v">${active} / ${total}</div><div class="s">سجّلوا طلب خلال آخر يومين</div></div>
-    <div class="card stat"><div class="k">متاجر جديدة</div><div class="v">${new7}</div><div class="s">خلال آخر 7 أيام</div></div>
+    <div class="card stat"><div class="k">مشتركين يدفعون</div><div class="v">${paid}</div><div class="s">${onTrial} بالتجربة · ${expired} منتهي · ${new7} جديد هالأسبوع</div></div>
     <div class="card stat"><div class="k">كل الطلبات</div><div class="v">${orders}</div><div class="s">${orders7} خلال آخر 7 أيام</div></div>
     <div class="card stat"><div class="k">مبيعات المتاجر عبر المنصة</div><div class="v" style="font-size:clamp(20px,2.4vw,28px);white-space:nowrap">${can("sales") ? money(sales) : '<span class="hiddenv">ما عندك صلاحية</span>'}</div><div class="s">بدون الملغي</div></div>`;
 
@@ -185,7 +214,44 @@ function render(){
   const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("ar-IQ-u-nu-latn", {day:"numeric", month:"short"});
   $("#axis").innerHTML = daily.length ? `<span>${fmt(daily[0].day)}</span><span>${fmt(daily[14]?.day || daily[0].day)}</span><span>اليوم</span>` : "";
   $("#tip").textContent = "";
-  renderList(); renderTeam();
+  renderList(); renderTeam(); renderPays();
+}
+
+function renderPays(){
+  const show = can("sales") || can("subs");
+  $("#payCard").classList.toggle("hidden", !show); if (!show) return;
+  const now = new Date(), month = pays.filter(p => { const d = new Date(p.created_at); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); });
+  $("#paySub").textContent = "إيرادات هذا الشهر: " + money(month.reduce((t,p) => t + Number(p.amount), 0)) + " من " + month.length + " دفعة · المجموع الكلي: " + money(pays.reduce((t,p) => t + Number(p.amount), 0));
+  $("#pays").innerHTML = pays.length ? `<table class="stack"><thead><tr><th>التاريخ</th><th>المتجر</th><th>الباقة</th><th>المدة</th><th>المبلغ</th><th>بواسطة</th><th>ملاحظة</th></tr></thead><tbody>${pays.map(p => `<tr>
+    <td data-l="التاريخ" class="mute">${fmtDay(p.created_at)}</td>
+    <td data-l="المتجر">${p.email ? `<b>${esc(p.store_name || "بدون اسم")}</b><div class="mute" dir="ltr" style="text-align:right">${esc(p.email)}</div>` : '<span class="hiddenv">مخفي</span>'}</td>
+    <td data-l="الباقة">${PLAN_T[p.plan] || esc(p.plan)}</td>
+    <td data-l="المدة" class="num">${Number(p.days)} يوم</td>
+    <td data-l="المبلغ" class="num">${money(p.amount)}</td>
+    <td data-l="بواسطة" class="mute" dir="ltr" style="text-align:right">${esc(p.by_email || "")}</td>
+    <td data-l="ملاحظة" class="mute">${esc(p.note || "")}</td></tr>`).join("")}</tbody></table>` : '<div class="empty">ما في دفعات بعد</div>';
+}
+
+function openExtend(uid){
+  const s = stores.find(x => x.user_id === uid); if (!s) return;
+  const sub = subOf(s);
+  $("#extForm").innerHTML = `<h2>${sub.active && !sub.trial ? "تمديد" : "تفعيل"} اشتراك</h2>
+    <div><b>${esc(s.store_name || "متجر")}</b> <span class="mute" dir="ltr">${esc(s.email || "")}</span><div class="mute">${sub.active ? (sub.trial ? "بالتجربة، باقي " + sub.days + " يوم" : "فعّال لغاية " + fmtDay(sub.ends)) : "منتهي"}. المدة الجديدة تنضاف ${sub.active ? "بعد النهاية الحالية" : "من اليوم"}.</div></div>
+    <div class="opts">
+      <label><input type="radio" name="plan" value="monthly" checked>شهري<small>30 يوم</small></label>
+      <label><input type="radio" name="plan" value="yearly">سنوي<small>365 يوم</small></label>
+      <label><input type="radio" name="plan" value="custom">مخصص<small>تحدد الأيام</small></label>
+    </div>
+    <div id="daysWrap" class="hidden"><label class="fl" for="xDays">عدد الأيام</label><input id="xDays" type="number" min="1" max="3660" value="7"></div>
+    <div><label class="fl" for="xAmount">المبلغ المستلم (د.ع)</label><input id="xAmount" type="number" min="0" step="250" value="${PRICES.monthly}"></div>
+    <div><label class="fl" for="xNote">ملاحظة (اختياري)</label><input id="xNote" placeholder="مثال: طريقة الدفع أو رقم الوصل"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn">تأكيد التفعيل</button><button type="button" class="btn ghost" data-close>إلغاء</button></div>`;
+  $("#extForm").dataset.uid = uid;
+  $("#extForm").querySelectorAll('input[name=plan]').forEach(r => r.onchange = () => {
+    const v = r.value; $("#daysWrap").classList.toggle("hidden", v !== "custom");
+    $("#xAmount").value = v === "custom" ? 0 : PRICES[v];
+  });
+  $("#modal").classList.remove("hidden");
 }
 
 function renderTeam(){
@@ -207,8 +273,8 @@ function filtered(){
 function renderList(){
   const list = filtered();
   if (!list.length) { $("#list").innerHTML = `<div class="empty">${stores.length ? "ما في متاجر بهذا البحث" : "ما في متاجر بعد"}</div>`; return; }
-  $("#list").innerHTML = `<table class="stack"><thead><tr><th>المتجر</th><th>الحالة</th><th>الطلبات</th><th>آخر 7 أيام</th><th>آخر طلب</th><th>آخر دخول</th><th>التجربة</th><th>المبيعات</th></tr></thead><tbody>
-  ${list.map(s => { const h = health(s), left = TRIAL_DAYS - daysAgo(s.signed_up);
+  $("#list").innerHTML = `<table class="stack"><thead><tr><th>المتجر</th><th>الحالة</th><th>الطلبات</th><th>آخر 7 أيام</th><th>آخر طلب</th><th>آخر دخول</th><th>الاشتراك</th><th>المبيعات</th></tr></thead><tbody>
+  ${list.map(s => { const h = health(s), sub = subOf(s);
     return `<tr>
       <td data-l="المتجر">${can("stores") ? `<b>${esc(s.store_name || "بدون اسم")}</b><div class="mute" dir="ltr" style="text-align:right">${esc(s.email)}</div>` : '<span class="hiddenv">مخفي</span>'}</td>
       <td data-l="الحالة"><span class="h ${HL[h][0]}">${HL[h][1]}</span></td>
@@ -216,7 +282,11 @@ function renderList(){
       <td data-l="آخر 7 أيام" class="num">${Number(s.orders_7d)}</td>
       <td data-l="آخر طلب" class="mute">${ago(s.last_order)}</td>
       <td data-l="آخر دخول" class="mute">${ago(s.last_sign_in)}</td>
-      <td data-l="التجربة" class="trial">${left > 0 ? "باقي " + left + " يوم" : '<span class="h h-r">انتهت</span>'}<div class="mute">سجّل ${ago(s.signed_up)}</div></td>
+      <td data-l="الاشتراك" class="sb">${sub.owner ? '<span class="h h-g">المالك</span>'
+        : !sub.active ? `<span class="h h-r">منتهي</span><div class="mute">${sub.trial ? "انتهت التجربة" : "انتهى " + fmtDay(sub.ends)}</div>`
+        : sub.trial ? `<span class="h h-y">تجربة · ${sub.days} يوم</span><div class="mute">سجّل ${ago(s.signed_up)}</div>`
+        : `<span class="h h-g">${PLAN_T[s.plan] || "مدفوع"}</span><div class="mute">لغاية ${fmtDay(sub.ends)}</div>`}
+        ${can("subs") && !sub.owner ? `<div style="display:flex;gap:6px;margin-top:6px"><button class="btn act" data-ext="${esc(s.user_id)}">${sub.active && !sub.trial ? "تمديد" : "تفعيل"}</button>${sub.active ? `<button class="btn ghost act" data-stop="${esc(s.user_id)}" style="color:var(--red)">إيقاف</button>` : ""}</div>` : ""}</td>
       <td data-l="المبيعات" class="num">${s.total_sales == null ? '<span class="hiddenv">مخفي</span>' : money(s.total_sales)}</td></tr>`; }).join("")}
   </tbody></table>`;
 }
@@ -241,7 +311,9 @@ const ERR = e => { const m = e.message || "";
   if (/no_user/.test(m)) return "ما لقينا حساب بهذا البريد. خلي الموظف يسوي حساب بالمنصة أولاً";
   if (/already/.test(m)) return "هذا الشخص موجود أصلاً بالفريق";
   if (/owner_only/.test(m)) return "هذي الصلاحية يغيّرها المالك فقط";
-  if (/no_permission/.test(m)) return "ما عندك صلاحية إدارة الموظفين";
+  if (/no_permission/.test(m)) return "ما عندك صلاحية لهذا الإجراء";
+  if (/bad_days/.test(m)) return "عدد الأيام لازم بين 1 و 3660";
+  if (/is_owner/.test(m)) return "ما تقدر توقف حساب المالك";
   return "صار خطأ: " + m; };
 $("#team").addEventListener("change", async e => {
   const box = e.target.closest('input[type=checkbox]'); if (!box) return;
@@ -259,6 +331,25 @@ $("#team").addEventListener("click", async e => {
   if (error) return toast(ERR(error));
   toast("تم حذف الموظف"); load();
 });
+$("#list").addEventListener("click", async e => {
+  const ex = e.target.closest("[data-ext]"); if (ex) return openExtend(ex.dataset.ext);
+  const st = e.target.closest("[data-stop]"); if (!st) return;
+  if (st.dataset.sure !== "1") { st.dataset.sure = "1"; st.textContent = "متأكد؟"; return; }
+  const { error } = await sb.rpc("admin_stop", { p_user: st.dataset.stop });
+  if (error) return toast(ERR(error));
+  toast("تم إيقاف الاشتراك"); load();
+});
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.closest("[data-close]")) $("#modal").classList.add("hidden"); });
+$("#extForm").onsubmit = async e => {
+  e.preventDefault();
+  const plan = $("#extForm").querySelector('input[name=plan]:checked').value;
+  const days = plan === "monthly" ? 30 : plan === "yearly" ? 365 : Number($("#xDays").value);
+  const btn = e.submitter; btn.disabled = true; btn.textContent = "لحظة…";
+  const { data, error } = await sb.rpc("admin_extend", { p_user: $("#extForm").dataset.uid, p_plan: plan, p_days: days, p_amount: Number($("#xAmount").value || 0), p_note: $("#xNote").value });
+  if (error) { btn.disabled = false; btn.textContent = "تأكيد التفعيل"; return toast(ERR(error)); }
+  $("#modal").classList.add("hidden"); toast("تم التفعيل لغاية " + fmtDay(data)); load();
+};
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#modal").classList.add("hidden"); });
 $("#q").oninput = renderList; $("#hf").onchange = renderList;
 $("#copyEmails").onclick = async () => {
   const t = filtered().map(s => s.email).join("\n");

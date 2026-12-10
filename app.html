@@ -3,233 +3,641 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>طلباتي - نظّم طلبات صفحتك</title>
-<meta name="claude:search" content="صفحة تعريفية عربية لمنصة طلباتي، أداة لأصحاب صفحات البيع على إنستغرام وفيسبوك في العراق لتنظيم الطلبات والزبائن والدفع عند الاستلام أو عبر تسديد. فيها عرض للمميزات وطريقة العمل والأسعار والأسئلة الشائعة بتصميم أخضر هادئ، مثل صفحات هبوط منتجات SaaS.">
-<meta name="description" content="طلباتي: منصة تنظّم طلبات صفحتك على إنستغرام وفيسبوك، من رسالة الزبون إلى الدفع والتسليم. جرّبها مجاناً.">
+<title>طلباتي - إدارة طلبات المتاجر</title>
+<meta name="claude:search" content="منصة عربية لإدارة طلبات صفحات البيع على إنستغرام وفيسبوك. يسجل صاحب المتجر الطلبات ويتابع حالتها من الدفع إلى التسليم، مع سجل الزبائن وفواتير تسديد وإحصائيات يومية. واجهة خضراء هادئة تشبه لوحات تحكم أنظمة إدارة الطلبات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ودّي وواثق، يحچي لصاحب صفحة عراقي
-   IDEA: دفتر الطلبات الفوضوي يتحول لوحة مرتبة
-   PICTURE: لقطة حية من المنصة نفسها بالواجهة
-   COLOUR/TYPE: أخضر المنصة #0f7a55 كحقل كامل، أبيض، لمسة كهرماني؛ Tajawal
-   LAYOUT: هيرو أخضر بعرض الشاشة، أقسام بيضاء، أسعار، أسئلة، دعوة أخيرة */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1411);--soft:light-dark(#f2f7f4,#111c18);--card:light-dark(#fff,#15211c);--ink:light-dark(#10201a,#e6efe9);--mute:light-dark(#566861,#97a9a0);--line:light-dark(#e1e9e4,#24342d);--g:#0f7a55;--gd:#0a5c40;--g2:light-dark(#e3f3ec,#173328);--amber:#e8a53a}
+/* VOICE: هادئ وعملي، أداة عمل يومية لصاحب متجر
+   IDEA: دفتر طلبات المحل، لكن مرتب وذكي
+   PICTURE: قائمة الطلبات نفسها مع شارات الحالة الملونة
+   COLOUR/TYPE: أخضر هادئ #0f7a55، أبيض، حبر داكن؛ خط Tajawal
+   LAYOUT: شريط جانبي + محتوى؛ على الهاتف شريط سفلي */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0c1411);--card:light-dark(#fff,#131e1a);--ink:light-dark(#10201a,#e6efe9);--mute:light-dark(#5d6f67,#93a59c);--line:light-dark(#e1e9e4,#22322b);--g:#0f7a55;--g2:light-dark(#e3f3ec,#163328);--red:#c43d3d;--amber:#b7791f;--blue:#2f6fb0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Tajawal,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:12px;font-weight:800;text-decoration:none;font-size:17px;border:0;cursor:pointer}
-.btn.w{background:#fff;color:var(--gd)}.btn.o{background:transparent;color:#fff;border:2px solid #ffffff66}.btn.g{background:var(--g);color:#fff}
-.btn:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
-.lead{color:var(--mute);max-width:620px;margin:0 0 36px}
-section{padding:clamp(56px,8vw,96px) 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--g);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn.ghost{background:var(--g2);color:var(--g)}.btn.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #0f7a5566;outline-offset:2px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--card);font-size:16px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px;font-weight:500}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- ===== الهيرو ===== -->
+<!-- ========== شاشة الدخول ========== -->
 <style>
-.hero{background:var(--g);color:#fff;padding:0 0 clamp(48px,7vw,88px);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffffff14,transparent 70%)}
-.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
-.logo{font-size:28px;font-weight:800}
-.top nav{display:flex;gap:22px;align-items:center}
-.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
-.top .btn{min-height:44px;padding:8px 18px;font-size:15px}
-.hgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,48px);position:relative;z-index:1}
-.hero h1{font-size:clamp(36px,5.2vw,58px);line-height:1.08;margin:0 0 18px;text-wrap:balance}
-.hero p{font-size:19px;opacity:.92;margin:0 0 28px;max-width:520px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.trust{margin-top:20px;font-size:15px;opacity:.85;display:flex;gap:18px;flex-wrap:wrap}
-/* لقطة المنصة */
-.shot{background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 30px 60px #00000040,0 0 0 8px #ffffff1a;padding:16px;font-size:14px}
-.shot .bar{display:flex;gap:6px;margin-bottom:12px}.shot .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.kpi{border:1px solid var(--line);border-radius:10px;padding:10px}.kpi small{color:var(--mute);display:block;font-size:12px}.kpi b{font-size:20px;white-space:nowrap}
-.kpi.on{background:var(--g);color:#fff;border-color:var(--g)}.kpi.on small{color:#ffffffcc}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 4px;border-top:1px solid var(--line)}
-.row b{font-size:14px}.row div span{color:var(--mute);font-size:12px;display:block}
-.bd{padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
-.b1{background:#2f6fb01f;color:#2f6fb0}.b2{background:#b7791f22;color:#b7791f}.b3{background:#7c4fc022;color:#7c4fc0}.b4{background:var(--g);color:#fff}
-.shot .note{font-size:11px;color:var(--mute);text-align:center;margin-top:8px}
-@media(max-width:860px){.hgrid{grid-template-columns:1fr}.top nav a{display:none}}
+#auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.auth-side{background:var(--g);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.auth-side h1{font-size:44px;line-height:1.1;margin:0}
+.auth-side p{opacity:.9;max-width:420px;margin:0}
+.auth-side ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.auth-side li{display:flex;gap:10px;align-items:center}
+.auth-box{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.auth-card{width:100%;max-width:400px;display:grid;gap:14px}
+.auth-card h2{margin:0;font-size:28px}
+.tabs{display:flex;background:var(--g2);border-radius:12px;padding:4px}
+.tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;cursor:pointer;font-weight:700;color:var(--mute);min-height:44px}
+.tabs button.on{background:var(--card);color:var(--g)}
+.msg{font-size:14px;padding:10px 12px;border-radius:10px}
+.msg.err{background:#c43d3d18;color:var(--red)}.msg.ok{background:var(--g2);color:var(--g)}
+.demo-note{font-size:13px;color:var(--mute);text-align:center}
+@media(max-width:800px){#auth{grid-template-columns:1fr}.auth-side{padding:32px 20px}.auth-side h1{font-size:32px}.auth-side ul{display:none}}
 </style>
-<header class="hero">
-  <div class="wrap">
-    <div class="top"><div class="logo">طلباتي</div><nav><a href="#features">المميزات</a><a href="#how">طريقة العمل</a><a href="#pricing">الأسعار</a><a href="#faq">الأسئلة</a><a class="btn w" href="app.html">دخول</a></nav></div>
-    <div class="hgrid">
-      <div>
-        <h1>طلبات صفحتك مرتبة، بدل ما تضيع بالرسائل</h1>
-        <p>منصة عراقية لأصحاب صفحات البيع على إنستغرام وفيسبوك. سجّل كل طلب، تابعه من التأكيد للتسليم، واعرف منو دفع ومنو بعد.</p>
-        <div class="cta"><a class="btn w" href="app.html">ابدأ تجربتك المجانية</a><a class="btn o" href="#how">شوف شلون تشتغل</a></div>
-        <div class="trust"><span>✓ بدون بطاقة دفع</span><span>✓ عربي بالكامل</span><span>✓ يشتغل على الموبايل</span></div>
-      </div>
-      <div class="shot" aria-label="لقطة من لوحة تحكم المنصة">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <div class="kpis"><div class="kpi on"><small>طلبات اليوم</small><b>12</b></div><div class="kpi"><small>يستلم المندوب</small><b>340,000</b></div><div class="kpi"><small>بانتظار الدفع</small><b>3</b></div></div>
-        <div class="row"><div><b>زينب علي</b><span>#1042 · فستان صيفي · بغداد</span></div><span class="bd b1">جديد</span></div>
-        <div class="row"><div><b>حسين كاظم</b><span>#1041 · حقيبة جلد · البصرة</span></div><span class="bd b3">قيد التوصيل</span></div>
-        <div class="row"><div><b>مريم أحمد</b><span>#1040 · طقم عطور · النجف</span></div><span class="bd b2">بانتظار الدفع</span></div>
-        <div class="row"><div><b>علي حسن</b><span>#1039 · ساعة نسائية · كربلاء</span></div><span class="bd b4">تم التسليم</span></div>
-        <div class="note">مثال توضيحي لشكل المنصة</div>
-      </div>
-    </div>
+<section id="auth" class="hidden">
+  <div class="auth-side">
+    <h1>طلباتي</h1>
+    <p>كل طلبات صفحتك بمكان واحد: من رسالة الزبون إلى الدفع عبر تسديد إلى التسليم.</p>
+    <ul>
+      <li>✓ تسجيل الطلبات ومتابعة حالتها</li>
+      <li>✓ سجل كامل لزبائنك</li>
+      <li>✓ دفع عند الاستلام أو عبر تسديد، مع رسائل جاهزة للزبون</li>
+      <li>✓ إحصائيات يومية وأسبوعية</li>
+    </ul>
   </div>
-</header>
-
-<!-- ===== المشكلة ===== -->
-<style>
-.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.pain{background:var(--soft);border-radius:16px;padding:24px}
-.pain .q{font-size:20px;font-weight:800;margin-bottom:8px}
-.pain p{margin:0;color:var(--mute)}
-@media(max-width:800px){.pains{grid-template-columns:1fr}}
-</style>
-<section>
-  <div class="wrap">
-    <h2>تعرف هذا الشعور؟</h2>
-    <p class="lead">أغلب أصحاب الصفحات يديرون طلباتهم بالرسائل والدفاتر وسكرين شوتات. وكل ما يزيد البيع، تزيد الفوضى.</p>
-    <div class="pains">
-      <div class="pain"><div class="q">«وين راح طلب هذا الزبون؟»</div><p>طلبات مدفونة بين مئات الرسائل بالإنستغرام والواتساب، وزبون ينتظر وما أحد رد عليه.</p></div>
-      <div class="pain"><div class="q">«منو دفع ومنو بعد؟»</div><p>ما تعرف بالضبط كم فلوس عند المندوب، وكم فاتورة تسديد بعدها ما انتدفعت.</p></div>
-      <div class="pain"><div class="q">«كم بعت هذا الأسبوع؟»</div><p>ما عندك رقم واضح لمبيعاتك، ولا تعرف منو زبائنك الدائمين حتى تهتم بيهم.</p></div>
-    </div>
+  <div class="auth-box">
+    <form class="auth-card" id="authForm">
+      <h2 id="authTitle">أهلاً بك</h2>
+      <div class="tabs"><button type="button" class="on" data-m="in">تسجيل الدخول</button><button type="button" data-m="up">حساب جديد</button></div>
+      <div id="storeField" class="hidden"><label for="aStore">اسم المتجر</label><input id="aStore" placeholder="مثال: متجر الياسمين"></div>
+      <div><label for="aEmail">البريد الإلكتروني</label><input id="aEmail" type="email" required autocomplete="email" dir="ltr"></div>
+      <div><label for="aPass">كلمة المرور</label><input id="aPass" type="password" required minlength="6" autocomplete="current-password" dir="ltr"></div>
+      <div id="authMsg" class="msg hidden"></div>
+      <button class="btn" id="authBtn">دخول</button>
+      <button type="button" class="btn ghost" id="forgotBtn">نسيت كلمة المرور؟</button>
+      <p class="demo-note" id="demoNote"></p>
+    </form>
   </div>
 </section>
 
-<!-- ===== المميزات ===== -->
+<!-- ========== التطبيق ========== -->
 <style>
-#features{background:var(--soft)}
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.feat .ic{width:48px;height:48px;border-radius:12px;background:var(--g2);color:var(--g);display:grid;place-items:center;margin-bottom:14px}
-.feat svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.feat h3{margin:0 0 6px;font-size:20px}.feat p{margin:0;color:var(--mute);font-size:16px}
-@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.feats{grid-template-columns:1fr}}
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--card);border-inline-start:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{font-size:24px;font-weight:800;color:var(--g);padding:4px 10px 4px}
+.store-name{font-size:14px;color:var(--mute);padding:0 10px 16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;border:0;background:none;width:100%;text-align:start;min-height:44px;font-weight:500;color:var(--mute)}
+.nav:hover{background:var(--g2)}.nav.on{background:var(--g2);color:var(--g);font-weight:700}
+.side .spacer{flex:1}
+.demo-badge{font-size:12px;background:#b7791f22;color:var(--amber);padding:8px 10px;border-radius:10px;line-height:1.4}
+main{padding:28px clamp(16px,3vw,40px) 100px;max-width:1240px;width:100%}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.head h1{margin:0;font-size:32px;line-height:1.1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+@media(max-width:860px){#app{grid-template-columns:1fr}.side{position:fixed;bottom:0;top:auto;height:auto;width:100%;flex-direction:row;padding:6px;z-index:20;border:0;border-top:1px solid var(--line);justify-content:space-around}.brand,.store-name,.spacer,.demo-badge,#logoutBtn span{display:none}.nav{flex-direction:column;gap:2px;font-size:12px;padding:6px;justify-content:center;width:auto;flex:1}.head h1{font-size:26px}}
 </style>
-<section id="features">
-  <div class="wrap">
-    <h2>كل اللي تحتاجه لإدارة طلباتك</h2>
-    <p class="lead">بسيطة لدرجة تتعلمها بخمس دقايق، وقوية لدرجة تكفي متجر يستلم مئات الطلبات.</p>
-    <div class="feats">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><h3>تسجيل الطلبات</h3><p>سجّل الطلب بثواني: الزبون، العنوان، المنتجات، السعر، وأجور التوصيل. والمجموع يتحسب وحده.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>متابعة كل حالة</h3><p>جديد، بانتظار الدفع، قيد التوصيل، تم التسليم. تعرف وين واصل كل طلب بنظرة وحدة.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h3>دفع عند الاستلام أو تسديد</h3><p>اختار طريقة الدفع لكل طلب، واعرف بالضبط كم فلوس يستلم المندوب وكم فاتورة تسديد بعدها مفتوحة.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>رسائل جاهزة للزبون</h3><p>رسالة تأكيد الطلب أو الدفع جاهزة بالاسم والمبلغ. انسخها أو ارسلها بواتساب بضغطة.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>سجل الزبائن</h3><p>كل زبون ينحفظ وحده مع عدد طلباته ومجموع مشترياته. والزبون الراجع تنعبّى بياناته تلقائياً.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-4 4 4 5-6"/></svg></div><h3>إحصائيات وتقارير</h3><p>طلبات اليوم ومبيعات الأسبوع برسم واضح، وصل طباعة لكل طلب، وتصدير لملف Excel.</p></div>
-    </div>
-  </div>
-</section>
+<div id="app" class="hidden">
+  <aside class="side">
+    <div class="brand">طلباتي</div>
+    <div class="store-name" id="sideStore"></div>
+    <button class="nav" data-v="dash"><svg class="i"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z"/></svg><span>الرئيسية</span></button>
+    <button class="nav" data-v="orders"><svg class="i"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>الطلبات</span></button>
+    <button class="nav" data-v="customers"><svg class="i"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><span>الزبائن</span></button>
+    <button class="nav" data-v="settings"><svg class="i"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>الإعدادات</span></button>
+    <div class="spacer"></div>
+    <div class="demo-badge hidden" id="demoBadge">وضع تجريبي: البيانات محفوظة في هذا المتصفح فقط. اربط Supabase من الدليل لتشغيل الحسابات الحقيقية.</div>
+    <button class="nav" id="logoutBtn"><svg class="i"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>خروج</span></button>
+  </aside>
+  <main><div id="subBar"></div><div id="view"></div></main>
+</div>
 
-<!-- ===== طريقة العمل ===== -->
+<!-- ========== أنماط الصفحات ========== -->
 <style>
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
-.step{position:relative;padding-top:64px}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;inset-inline-start:0;width:48px;height:48px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center}
-.step h3{margin:0 0 6px;font-size:21px}.step p{margin:0;color:var(--mute)}
-@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat .k{font-size:14px;color:var(--mute)}.stat .v{font-size:clamp(22px,3vw,30px);font-weight:800;white-space:nowrap}
+.stat .s{font-size:13px;color:var(--mute)}
+.stat.hl{background:var(--g);color:#fff;border-color:var(--g)}.stat.hl .k,.stat.hl .s{color:#ffffffcc}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.card h3{margin:0 0 14px;font-size:18px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar .col{width:100%;max-width:44px;background:var(--g);border-radius:8px 8px 3px 3px;min-height:4px}
+.bar .col.today{background:#14a273}
+.bar small{font-size:12px;color:var(--mute);white-space:nowrap}.bar b{font-size:12px;white-space:nowrap}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);gap:10px}
+.srow:last-child{border:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input{flex:2 1 220px}.toolbar select{flex:1 1 150px;width:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px;min-height:36px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.chip em{font-style:normal;opacity:.7;margin-inline-start:4px}
+table{width:100%;border-collapse:collapse}
+th{font-size:13px;color:var(--mute);font-weight:500;text-align:start;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--g2)}
+.num{white-space:nowrap;font-weight:700}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.st-new{background:#2f6fb01f;color:var(--blue)}.st-await{background:#b7791f22;color:var(--amber)}.st-paid{background:var(--g2);color:var(--g)}
+.st-ship{background:#7c4fc022;color:#7c4fc0}.st-done{background:#0f7a55;color:#fff}.st-cancel{background:#c43d3d1a;color:var(--red)}
+.src{font-size:12px;color:var(--mute)}
+.empty{text-align:center;padding:48px 16px;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 </style>
-<section id="how">
-  <div class="wrap">
-    <h2>تبدأ بثلاث خطوات</h2>
-    <p class="lead">ما تحتاج تنصّب أي برنامج. تفتحها من المتصفح على الحاسبة أو الموبايل.</p>
-    <div class="steps">
-      <div class="step"><h3>سوّي حسابك</h3><p>بريدك وكلمة مرور واسم متجرك. دقيقة وحدة وحسابك جاهز.</p></div>
-      <div class="step"><h3>سجّل طلباتك</h3><p>كل ما يطلب زبون من الصفحة، ضيف الطلب واختار طريقة الدفع.</p></div>
-      <div class="step"><h3>تابع لحد التسليم</h3><p>غيّر الحالة مع كل مرحلة، وارسل للزبون رسالة التأكيد، وشوف أرباحك تتجمع.</p></div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== الأسعار ===== -->
+<!-- ========== النوافذ ========== -->
 <style>
-#pricing{background:var(--soft)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.plan.best{border:2px solid var(--g);box-shadow:0 18px 40px #0f7a5522;position:relative}
-.plan.best .tag{position:absolute;top:-14px;inset-inline-start:24px;background:var(--amber);color:#3a2500;font-size:14px;font-weight:800;padding:4px 14px;border-radius:99px}
-.plan h3{margin:0;font-size:22px}
-.price{font-size:clamp(30px,3.6vw,40px);font-weight:800;line-height:1;white-space:nowrap}.price small{font-size:16px;color:var(--mute);font-weight:500}
-.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;flex:1}
-.plan li::before{content:"✓";color:var(--g);font-weight:800;margin-inline-end:8px}
-.plan li.soon{color:var(--mute)}.plan li.soon::before{content:"⏳"}
-.plan .btn{width:100%}
-.plan .btn.line{background:var(--g2);color:var(--g)}
-@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:480px}}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;z-index:50}
+.modal .box{background:var(--card);border-radius:16px;width:100%;max-width:640px;padding:22px;display:grid;gap:16px;margin:auto 0}
+.modal h2{margin:0;font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{border:0;background:var(--g2);width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:20px;color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start}
+.detail{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+.detail dt{color:var(--mute)}.detail dd{margin:0;font-weight:500;white-space:normal;overflow-wrap:anywhere}
+.paybox{background:var(--g2);border-radius:12px;padding:14px;display:grid;gap:10px}
+.paybox pre{white-space:pre-wrap;margin:0;font:14px/1.6 Tajawal,sans-serif;background:var(--card);padding:12px;border-radius:10px}
+.st-pick{display:flex;gap:6px;flex-wrap:wrap}
+.st-pick button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:14px;min-height:38px}
+.subbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;margin-bottom:18px;font-weight:500}
+.subbar.info{background:var(--g2);color:var(--g)}.subbar.warn{background:#b7791f22;color:var(--amber)}.subbar.end{background:#c43d3d14;color:var(--red);border:1px solid #c43d3d44}
+.subbar .btn{min-height:40px;padding:8px 14px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}.plan b{display:block;font-size:22px;white-space:nowrap}.plan span{color:var(--mute);font-size:14px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#10201a;color:#fff;padding:12px 20px;border-radius:12px;z-index:60;font-size:15px;box-shadow:0 8px 24px #0004}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--mute)}
 </style>
-<section id="pricing">
-  <div class="wrap">
-    <h2>أسعار واضحة، وتجربة مجانية</h2>
-    <p class="lead">جرّب كل المميزات 14 يوم مجاناً. إذا عجبتك، اشترك بالباقة اللي تناسب حجم متجرك.</p>
-    <div class="plans">
-      <div class="plan"><h3>تجربة مجانية</h3><div class="price">0 <small>د.ع / 14 يوم</small></div>
-        <ul><li>كل المميزات مفتوحة</li><li>طلبات بدون حد</li><li>بدون بطاقة دفع</li></ul>
-        <a class="btn line" href="app.html">ابدأ الآن</a></div>
-      <div class="plan best"><span class="tag">الأكثر طلباً</span><h3>شهري</h3><div class="price">15,000 <small>د.ع / شهر</small></div>
-        <ul><li>طلبات وزبائن بدون حد</li><li>دفع عند الاستلام وتسديد</li><li>إحصائيات وتصدير Excel</li><li>دعم عبر واتساب</li><li class="soon">حسابات موظفين (قريباً)</li></ul>
-        <a class="btn g" href="app.html">اشترك بعد التجربة</a></div>
-      <div class="plan"><h3>سنوي</h3><div class="price">150,000 <small>د.ع / سنة</small></div>
-        <ul><li>كل مميزات الشهري</li><li>توفّر شهرين كاملين</li><li>أولوية بالدعم</li></ul>
-        <a class="btn line" href="app.html">ابدأ بالتجربة</a></div>
-    </div>
-  </div>
-</section>
+<div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+<div id="toast" class="toast hidden"></div>
+<div id="loading">جارِ التحميل…</div>
 
-<!-- ===== الأسئلة ===== -->
-<style>
-.faq{max-width:800px;display:grid;gap:12px}
-details{border:1px solid var(--line);border-radius:14px;padding:0 20px;background:var(--card)}
-summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--g);font-size:24px;line-height:1}
-details[open] summary::after{content:"−"}
-details p{margin:0 0 18px;color:var(--mute)}
-</style>
-<section id="faq">
-  <div class="wrap">
-    <h2>أسئلة شائعة</h2>
-    <p class="lead">إذا عندك سؤال ثاني، تواصل ويانا وراح نجاوبك.</p>
-    <div class="faq">
-      <details><summary>هل أحتاج خبرة بالكمبيوتر؟</summary><p>لا. إذا تعرف تستخدم إنستغرام، تعرف تستخدم طلباتي. كل شي بالعربي وواضح.</p></details>
-      <details><summary>هل تشتغل على الموبايل؟</summary><p>إي، تفتحها من متصفح الموبايل أو الحاسبة وتشتغل بنفس الشكل، بدون تنصيب أي تطبيق.</p></details>
-      <details><summary>بياناتي آمنة؟</summary><p>كل متجر يشوف بياناته فقط. البيانات محفوظة على خوادم سحابية محمية، وما أحد غيرك يقدر يوصلها.</p></details>
-      <details><summary>شلون الزبون يدفع؟</summary><p>أنت تختار لكل طلب: دفع نقدي عند الاستلام للمندوب، أو عبر فاتورة تسديد يدفعها الزبون من تطبيق سوبر كي.</p></details>
-      <details><summary>شنو يصير بعد التجربة المجانية؟</summary><p>إذا عجبتك، تشترك بالباقة الشهرية أو السنوية. وإذا لا، ما تدفع شي وما يُسحب منك أي مبلغ.</p></details>
-      <details><summary>أقدر أطلع طلباتي من المنصة؟</summary><p>إي، بأي وقت تقدر تصدّر كل طلباتك لملف Excel.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- ===== الدعوة الأخيرة ===== -->
-<style>
-.final{background:var(--g);color:#fff;text-align:center}
-.final h2{color:#fff}.final p{opacity:.9;margin:0 auto 28px;max-width:560px}
-.final .cta{justify-content:center}
-footer{padding:28px 0;color:var(--mute);font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-</style>
-<section class="final">
-  <div class="wrap">
-    <h2>جاهز ترتّب طلبات صفحتك؟</h2>
-    <p>ابدأ تجربتك المجانية اليوم. 14 يوم، كل المميزات، بدون أي التزام.</p>
-    <div class="cta"><a class="btn w" href="app.html">ابدأ مجاناً</a><a class="btn o" id="wa" href="#" target="_blank" rel="noopener">تواصل ويانا بواتساب</a></div>
-  </div>
-</section>
-<footer><div class="wrap"><span>© <span id="yr"></span> طلباتي. صُنعت في العراق.</span><a href="app.html">دخول أصحاب المتاجر</a></div></footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
-  // رقم واتساب للتواصل (اكتبه بدون صفر وبدون +، مثال: 9647701234567)
-  const WHATSAPP = "9647812236822";
-  const wa = document.getElementById("wa");
-  if (WHATSAPP) wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("مرحباً، أريد أعرف أكثر عن منصة طلباتي");
-  else wa.remove();
-  document.getElementById("yr").textContent = new Date().getFullYear();
+/* =====================================================
+   الإعداد: ضع هنا بيانات مشروعك من Supabase
+   (Project Settings → API). إذا تركتها فارغة
+   تشتغل المنصة بالوضع التجريبي.
+   ===================================================== */
+const SUPABASE_URL = "https://ganqulwswgtnbiymytmz.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_abIIpkrHozF_Eazf-36tqw_6gxfPHpA";
+
+const STATUSES = [
+  {k:"new",t:"جديد",c:"st-new"},
+  {k:"await",t:"بانتظار الدفع",c:"st-await"},
+  {k:"paid",t:"مدفوع",c:"st-paid"},
+  {k:"ship",t:"قيد التوصيل",c:"st-ship"},
+  {k:"done",t:"تم التسليم",c:"st-done"},
+  {k:"cancel",t:"ملغي",c:"st-cancel"}
+];
+const SOURCES = {instagram:"إنستغرام",facebook:"فيسبوك",whatsapp:"واتساب",tiktok:"تيك توك",manual:"يدوي"};
+const PAYS = {cod:"الدفع عند الاستلام",tasdid:"تسديد (سوبر كي)"};
+const WHATSAPP = "9647812236822"; // رقم التواصل للاشتراك
+const PRICES = {monthly:15000, yearly:150000};
+const GOVS = ["بغداد","البصرة","نينوى","أربيل","النجف","كربلاء","السليمانية","دهوك","الأنبار","بابل","ديالى","ذي قار","صلاح الدين","كركوك","القادسية","المثنى","ميسان","واسط"];
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => Number(n||0).toLocaleString("en-US") + " د.ع";
+const stObj = k => STATUSES.find(s => s.k === k) || STATUSES[0];
+const badge = k => `<span class="badge ${stObj(k).c}">${stObj(k).t}</span>`;
+const dayKey = d => { const x = new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+const fmtDate = d => new Date(d).toLocaleDateString("ar-IQ-u-nu-latn",{day:"numeric",month:"short"}) + " " + new Date(d).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+const isPaid = o => (o.payment_method==="tasdid") ? ["paid","ship","done"].includes(o.status) : o.status==="done";
+const total = o => Number(o.amount||0) + Number(o.delivery_fee||0);
+const normPhone = p => String(p||"").replace(/\D/g,"").replace(/^964/,"0").replace(/^7/,"07");
+
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.remove("hidden"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.add("hidden"),2600); }
+async function copy(t){ try{ await navigator.clipboard.writeText(t); toast("تم النسخ ✓"); }catch(e){ toast("ما قدرنا ننسخ، انسخ النص يدوياً"); } }
+
+/* ============ طبقة البيانات ============ */
+const LIVE = !!(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase);
+const sb = LIVE ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const mem = {};
+const ls = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return mem[k] ?? null; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now()+"-"+Math.random().toString(16).slice(2));
+
+const DB = {
+  async session(){
+    if(LIVE){ const {data} = await sb.auth.getSession(); return data.session?.user || null; }
+    return ls.get("tl_demo_user");
+  },
+  async signIn(email,pass){
+    if(LIVE){ const {data,error} = await sb.auth.signInWithPassword({email,password:pass}); if(error) throw error; return data.user; }
+    const u={id:"demo",email}; ls.set("tl_demo_user",u); return u;
+  },
+  async signUp(email,pass,store){
+    if(LIVE){
+      const {data,error} = await sb.auth.signUp({email,password:pass,options:{data:{store_name:store}}});
+      if(error) throw error; return data;
+    }
+    const u={id:"demo",email}; ls.set("tl_demo_user",u); ls.set("tl_settings",{...(ls.get("tl_settings")||{}),store_name:store}); return {user:u,session:true};
+  },
+  async reset(email){ if(LIVE){ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0]}); if(error) throw error; } },
+  async signOut(){ if(LIVE) await sb.auth.signOut(); else ls.set("tl_demo_user",null); },
+  async orders(){
+    if(LIVE){ const {data,error} = await sb.from("orders").select("*").order("created_at",{ascending:false}); if(error) throw error; return data; }
+    return ls.get("tl_orders") || [];
+  },
+  async saveOrder(o){
+    if(LIVE){
+      if(o.id){ const {id,...rest}=o; const {data,error}=await sb.from("orders").update(rest).eq("id",id).select().single(); if(error) throw error; return data; }
+      const {data,error}=await sb.from("orders").insert(o).select().single(); if(error) throw error; return data;
+    }
+    const all = ls.get("tl_orders") || [];
+    if(o.id){ const i=all.findIndex(x=>x.id===o.id); all[i]={...all[i],...o}; ls.set("tl_orders",all); return all[i]; }
+    const n={...o,id:uid(),order_no:(all.reduce((m,x)=>Math.max(m,x.order_no||0),1000))+1,created_at:new Date().toISOString()};
+    all.unshift(n); ls.set("tl_orders",all); return n;
+  },
+  async deleteOrder(id){
+    if(LIVE){ const {error}=await sb.from("orders").delete().eq("id",id); if(error) throw error; return; }
+    ls.set("tl_orders",(ls.get("tl_orders")||[]).filter(x=>x.id!==id));
+  },
+  async subscription(){
+    if(LIVE){ const {data}=await sb.from("subscriptions").select("*").maybeSingle(); return data; }
+    return null;
+  },
+  async settings(){
+    if(LIVE){ const {data}=await sb.from("settings").select("*").maybeSingle(); return data || {}; }
+    return ls.get("tl_settings") || {};
+  },
+  async saveSettings(s){
+    if(LIVE){ const {error}=await sb.from("settings").upsert({...s,user_id:state.user.id}); if(error) throw error; return; }
+    ls.set("tl_settings",s);
+  }
+};
+
+/* ============ الحالة العامة ============ */
+const state = {user:null, orders:[], settings:{}, view:"dash", filter:"all", q:"", src:"all", pay:"all"};
+
+function seedDemo(){
+  if(ls.get("tl_orders")) return;
+  const names=[["زينب علي","07701234567","بغداد","instagram"],["حسين كاظم","07809876543","البصرة","facebook"],["مريم أحمد","07501112233","النجف","instagram"],["علي حسن","07712223344","بغداد","whatsapp"],["نور الهدى","07823334455","كربلاء","instagram"],["زينب علي","07701234567","بغداد","instagram"],["مصطفى جاسم","07734445566","بابل","facebook"]];
+  const items=["فستان صيفي مقاس M","حقيبة يد جلد","طقم عطور هدية","حذاء رياضي 42","ساعة نسائية","شال حرير × 2","قميص رجالي L"];
+  const sts=["new","await","paid","ship","done","done","await"];
+  const now=Date.now();
+  const o=names.map((n,i)=>({id:uid(),order_no:1001+i,customer_name:n[0],phone:n[1],governorate:n[2],address:"حي الجامعة، قرب الجامع",items:items[i],amount:[35000,45000,60000,52000,75000,28000,30000][i],delivery_fee:n[2]==="بغداد"?5000:8000,source:n[3],payment_method:i%2?"tasdid":"cod",status:(i%2===0&&["await","paid"].includes(sts[i]))?"ship":sts[i],invoice_no:(i%2&&sts[i]!=="new")?"TS-"+(88210+i):"",invoice_link:"",notes:"",created_at:new Date(now-i*86400000*0.8).toISOString()}));
+  ls.set("tl_orders",o.reverse());
+  ls.set("tl_settings",{store_name:"متجر الياسمين",tasdid_link:"",pay_msg:""});
+}
+
+/* ============ المصادقة ============ */
+let authMode="in";
+function showAuth(){
+  $("#loading").classList.add("hidden"); $("#app").classList.add("hidden"); $("#auth").classList.remove("hidden");
+  $("#demoNote").textContent = LIVE ? "" : "وضع تجريبي: اكتب أي بريد وكلمة مرور للدخول وتجربة المنصة.";
+}
+function setAuthMode(m){
+  authMode=m;
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  $("#storeField").classList.toggle("hidden",m!=="up");
+  $("#authBtn").textContent = m==="up" ? "إنشاء الحساب" : "دخول";
+  $("#authTitle").textContent = m==="up" ? "افتح متجرك" : "أهلاً بك";
+  $("#aPass").autocomplete = m==="up" ? "new-password" : "current-password";
+  $("#authMsg").classList.add("hidden");
+}
+function authMsg(t,ok){ const m=$("#authMsg"); m.textContent=t; m.className="msg "+(ok?"ok":"err"); }
+const AUTH_ERR = e => {
+  const s=String(e?.message||e);
+  if(/Invalid login/i.test(s)) return "البريد أو كلمة المرور غير صحيحة";
+  if(/already registered/i.test(s)) return "هذا البريد مسجل مسبقاً، سجّل دخول";
+  if(/not confirmed/i.test(s)) return "فعّل حسابك من الرابط اللي وصلك على البريد أولاً";
+  if(/at least 6/i.test(s)) return "كلمة المرور لازم 6 أحرف أو أكثر";
+  return "صار خطأ: "+s;
+};
+
+/* ============ تحميل التطبيق ============ */
+async function boot(){
+  if(!LIVE) seedDemo();
+  state.user = await DB.session();
+  if(!state.user) return showAuth();
+  try{
+    [state.orders, state.settings, state.sub] = await Promise.all([DB.orders(), DB.settings(), DB.subscription()]);
+  }catch(e){ toast("تعذر تحميل البيانات: "+(e.message||e)); state.orders=[]; }
+  if(LIVE && !state.settings.store_name && state.user.user_metadata?.store_name){
+    state.settings.store_name = state.user.user_metadata.store_name;
+    DB.saveSettings(state.settings).catch(()=>{});
+  }
+  $("#loading").classList.add("hidden"); $("#auth").classList.add("hidden"); $("#app").classList.remove("hidden");
+  $("#demoBadge").classList.toggle("hidden", LIVE);
+  $("#sideStore").textContent = state.settings.store_name || state.user.email;
+  go(location.hash.slice(1) || "dash");
+}
+
+/* ============ الاشتراك ============ */
+const DAYMS=86400000;
+function subInfo(){
+  if(!LIVE) return {active:true, demo:true};
+  const s=state.sub;
+  if(!s) return {active:false, trial:true, days:0, ends:null};
+  const t=new Date(s.trial_ends).getTime(), p=s.paid_until?new Date(s.paid_until).getTime():0;
+  const ends=Math.max(t,p), now=Date.now();
+  return {active:ends>now, trial:p<=now, days:Math.max(0,Math.ceil((ends-now)/DAYMS)), ends:new Date(ends), plan:s.plan, owner:s.plan==="owner"};
+}
+const waLink = txt => "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(txt);
+const subMsg = () => "مرحباً، أريد أشترك بمنصة طلباتي، ارسلولي فاتورة تسديد.\nبريد الحساب: "+(state.user?.email||"")+"\nالمتجر: "+(state.settings.store_name||"");
+const fmtDay = d => d.toLocaleDateString("ar-IQ-u-nu-latn",{day:"numeric",month:"long",year:"numeric"});
+function renderSubBar(){
+  const i=subInfo(), el=$("#subBar");
+  if(i.demo || i.owner){ el.innerHTML=""; return; }
+  if(!i.active){ el.innerHTML=`<div class="subbar end"><span>انتهت ${i.trial?"فترة تجربتك المجانية":"مدة اشتراكك"}. تقدر تشوف طلباتك وتصدّرها، بس ما تقدر تضيف أو تعدّل لحد ما تشترك.</span><button class="btn" data-act="paywall">اشترك الآن</button></div>`; return; }
+  if(i.days<=3){ el.innerHTML=`<div class="subbar warn"><span>${i.trial?"تجربتك المجانية":"اشتراكك"} تنتهي ${i.days<=1?"خلال يوم":i.days===2?"بعد يومين":"بعد "+i.days+" أيام"}. جدّد حتى ما يتوقف شغلك.</span><button class="btn" data-act="paywall">${i.trial?"اشترك":"جدّد"}</button></div>`; return; }
+  el.innerHTML = i.trial ? `<div class="subbar info"><span>تجربة مجانية: باقي ${i.days} يوم</span><button class="btn ghost" data-act="paywall">الأسعار</button></div>` : "";
+}
+function paywall(){
+  const i=subInfo();
+  openModal(`<h2>${i.active?"الاشتراك":"جدّد اشتراكك"}<button class="x" data-act="close" aria-label="إغلاق">×</button></h2>
+  <p style="margin:0">${i.active?(i.trial?"أنت بالتجربة المجانية، باقي "+i.days+" يوم.":"اشتراكك فعّال لغاية "+fmtDay(i.ends)+"."):"حتى ترجع تضيف وتعدّل طلباتك، اختار باقة واتصل بينا."}</p>
+  <div class="plans"><div class="plan"><span>شهري</span><b>${money(PRICES.monthly)}</b><span>30 يوم</span></div><div class="plan"><span>سنوي</span><b>${money(PRICES.yearly)}</b><span>توفّر شهرين</span></div></div>
+  <p class="src" style="margin:0">للاشتراك اتصل بينا، ونرتب وياك الدفع ونفعّل حسابك مباشرة. وكل طلباتك تبقى محفوظة.</p>
+  <div style="text-align:center;font-size:26px;font-weight:800" dir="ltr">0${WHATSAPP.slice(3)}</div>
+  <div class="actions"><a class="btn" href="tel:+${WHATSAPP}">اتصل بنا للاشتراك</a><button class="btn ghost" data-act="close">لاحقاً</button></div>`);
+}
+const ERRMSG = e => { const m=String(e?.message||e); return /row-level security|violates/i.test(m) ? "حسابك منتهي، جدّد اشتراكك حتى تقدر تضيف أو تعدّل" : m; };
+
+function go(v){
+  if(!VIEWS[v]) v="dash";
+  state.view=v;
+  document.querySelectorAll(".nav[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(location.hash.slice(1)!==v) history.replaceState(null,"","#"+v);
+  VIEWS[v]();
+  renderSubBar();
+  window.scrollTo(0,0);
+}
+
+/* ============ الرئيسية ============ */
+function viewDash(){
+  const today=dayKey(Date.now());
+  const live=state.orders.filter(o=>o.status!=="cancel");
+  const tOrders=live.filter(o=>dayKey(o.created_at)===today);
+  const tRev=tOrders.filter(isPaid).reduce((s,o)=>s+total(o),0);
+  const awaiting=live.filter(o=>o.status==="await");
+  const shipping=live.filter(o=>o.status==="ship");
+  const codOut=shipping.filter(o=>o.payment_method!=="tasdid").reduce((s,o)=>s+total(o),0);
+  const days=[...Array(7)].map((_,i)=>{ const d=new Date(); d.setDate(d.getDate()-(6-i)); const k=dayKey(d);
+    const arr=live.filter(o=>dayKey(o.created_at)===k); return {k,label:d.toLocaleDateString("ar-IQ",{weekday:"short"}),n:arr.length,rev:arr.filter(isPaid).reduce((s,o)=>s+total(o),0)}; });
+  const max=Math.max(1,...days.map(d=>d.n));
+  const weekRev=days.reduce((s,d)=>s+d.rev,0);
+  const recent=state.orders.slice(0,5);
+  const hello = new Date().getHours()<12 ? "صباح الخير" : "مساء الخير";
+  $("#view").innerHTML=`
+  <div class="head"><h1>${hello}، ${esc(state.settings.store_name||"")}</h1><button class="btn" data-act="new">+ طلب جديد</button></div>
+  <div class="stats">
+    <div class="card stat hl"><div class="k">طلبات اليوم</div><div class="v">${tOrders.length}</div><div class="s">مدفوع اليوم: ${money(tRev)}</div></div>
+    <div class="card stat"><div class="k">بانتظار دفع تسديد</div><div class="v">${awaiting.length}</div><div class="s">${money(awaiting.reduce((s,o)=>s+total(o),0))}</div></div>
+    <div class="card stat"><div class="k">قيد التوصيل</div><div class="v">${shipping.length}</div><div class="s">يستلم المندوب: ${money(codOut)}</div></div>
+    <div class="card stat"><div class="k">مبيعات مستلمة آخر 7 أيام</div><div class="v">${money(weekRev)}</div><div class="s">${days.reduce((s,d)=>s+d.n,0)} طلب</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>الطلبات خلال الأسبوع</h3>
+      <div class="bars">${days.map((d,i)=>`<div class="bar" title="${d.n} طلب"><b>${d.n||""}</b><div class="col ${i===6?"today":""}" style="height:${d.n/max*100}%"></div><small>${d.label}</small></div>`).join("")}</div>
+    </div>
+    <div class="card"><h3>آخر الطلبات</h3>
+      ${recent.length?recent.map(o=>`<div class="srow click" data-open="${esc(o.id)}" style="cursor:pointer"><div><b>${esc(o.customer_name)}</b><div class="src">#${esc(o.order_no)} · ${fmtDate(o.created_at)}</div></div>${badge(o.status)}</div>`).join(""):`<div class="empty"><b>ما عندك طلبات بعد</b>أضف أول طلب وراح يظهر هنا</div>`}
+    </div>
+  </div>`;
+}
+
+/* ============ الطلبات ============ */
+function filteredOrders(){
+  const q=state.q.trim().toLowerCase();
+  return state.orders.filter(o=>
+    (state.filter==="all"||o.status===state.filter) &&
+    (state.src==="all"||o.source===state.src) &&
+    (state.pay==="all"||(o.payment_method||"cod")===state.pay) &&
+    (!q || [o.customer_name,o.phone,o.items,o.order_no,o.invoice_no,o.governorate].some(v=>String(v??"").toLowerCase().includes(q))));
+}
+function viewOrders(){
+  const counts=Object.fromEntries(STATUSES.map(s=>[s.k,state.orders.filter(o=>o.status===s.k).length]));
+  $("#view").innerHTML=`
+  <div class="head"><h1>الطلبات</h1><div class="actions"><button class="btn ghost" data-act="csv">تصدير Excel</button><button class="btn" data-act="new">+ طلب جديد</button></div></div>
+  <div class="toolbar">
+    <input id="q" placeholder="ابحث بالاسم، الهاتف، رقم الطلب، المنتج…" value="${esc(state.q)}">
+    <select id="srcF"><option value="all">كل المصادر</option>${Object.entries(SOURCES).map(([k,t])=>`<option value="${k}" ${state.src===k?"selected":""}>${t}</option>`).join("")}</select>
+    <select id="payF"><option value="all">كل طرق الدفع</option>${Object.entries(PAYS).map(([k,t])=>`<option value="${k}" ${state.pay===k?"selected":""}>${t}</option>`).join("")}</select>
+  </div>
+  <div class="chips"><button class="chip ${state.filter==="all"?"on":""}" data-f="all">الكل<em>${state.orders.length}</em></button>${STATUSES.map(s=>`<button class="chip ${state.filter===s.k?"on":""}" data-f="${s.k}">${s.t}<em>${counts[s.k]}</em></button>`).join("")}</div>
+  <div class="card" id="olist"></div>`;
+  renderOrderList();
+}
+function renderOrderList(){
+  const list=filteredOrders();
+  $("#olist").innerHTML = list.length ? `<table class="stack"><thead><tr><th>رقم</th><th>الزبون</th><th>المنتجات</th><th>المحافظة</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody>
+    ${list.map(o=>`<tr class="click" data-open="${esc(o.id)}"><td data-l="رقم">#${esc(o.order_no)}</td><td data-l="الزبون"><b>${esc(o.customer_name)}</b><div class="src" dir="ltr" style="text-align:right">${esc(o.phone)}</div></td><td data-l="المنتجات">${esc(o.items)}<div class="src">${esc(SOURCES[o.source]||"")}</div></td><td data-l="المحافظة">${esc(o.governorate)}</td><td data-l="المبلغ" class="num">${money(total(o))}<div class="src">${o.payment_method==="tasdid"?"تسديد":"عند الاستلام"}</div></td><td data-l="الحالة">${badge(o.status)}</td><td data-l="التاريخ" class="src">${fmtDate(o.created_at)}</td></tr>`).join("")}
+  </tbody></table>` : `<div class="empty"><b>${state.orders.length?"ما لقينا طلبات بهذا البحث":"ما عندك طلبات بعد"}</b>${state.orders.length?"جرّب كلمة ثانية أو غيّر الفلتر":"اضغط «طلب جديد» حتى تضيف أول طلب"}</div>`;
+}
+function exportCSV(){
+  const rows=[["رقم الطلب","التاريخ","الزبون","الهاتف","المحافظة","العنوان","المنتجات","المبلغ","التوصيل","المجموع","المصدر","طريقة الدفع","مدفوع","الحالة","رقم فاتورة تسديد","ملاحظات"]];
+  filteredOrders().forEach(o=>rows.push([o.order_no,dayKey(o.created_at),o.customer_name,o.phone,o.governorate,o.address,o.items,o.amount,o.delivery_fee,total(o),SOURCES[o.source]||"",PAYS[o.payment_method||"cod"],isPaid(o)?"نعم":"لا",stObj(o.status).t,o.invoice_no,o.notes]));
+  const csv="﻿"+rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="orders-"+dayKey(Date.now())+".csv"; document.body.appendChild(a); a.click(); a.remove(); toast("تم تنزيل الملف"); }
+  catch(e){ copy(csv); }
+}
+
+/* ============ نافذة الطلب ============ */
+function openModal(html){ $("#modalBox").innerHTML=html; $("#modal").classList.remove("hidden"); document.body.style.overflow="hidden"; const f=$("#oForm input"); if(f) f.focus(); }
+function closeModal(){ $("#modal").classList.add("hidden"); document.body.style.overflow=""; }
+
+function orderForm(o={}){
+  const edit=!!o.id;
+  openModal(`<h2>${edit?"تعديل الطلب #"+esc(o.order_no):"طلب جديد"}<button class="x" data-act="close" aria-label="إغلاق">×</button></h2>
+  <form id="oForm" class="form-grid">
+    <div><label for="f_name">اسم الزبون *</label><input id="f_name" required value="${esc(o.customer_name)}"></div>
+    <div><label for="f_phone">رقم الهاتف *</label><input id="f_phone" required inputmode="tel" dir="ltr" placeholder="07xxxxxxxxx" value="${esc(o.phone)}"></div>
+    <div><label for="f_gov">المحافظة</label><select id="f_gov">${GOVS.map(g=>`<option ${o.governorate===g?"selected":""}>${g}</option>`).join("")}</select></div>
+    <div><label for="f_src">مصدر الطلب</label><select id="f_src">${Object.entries(SOURCES).map(([k,t])=>`<option value="${k}" ${(o.source||"instagram")===k?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div class="full"><label for="f_addr">العنوان بالتفصيل</label><input id="f_addr" value="${esc(o.address)}" placeholder="المنطقة، أقرب نقطة دالة"></div>
+    <div class="full"><label for="f_items">المنتجات *</label><textarea id="f_items" required rows="2" placeholder="مثال: فستان أسود مقاس M × 1">${esc(o.items)}</textarea></div>
+    <div><label for="f_amount">سعر المنتجات (د.ع) *</label><input id="f_amount" required type="number" min="0" step="250" inputmode="numeric" value="${esc(o.amount)}"></div>
+    <div><label for="f_fee">أجور التوصيل (د.ع)</label><input id="f_fee" type="number" min="0" step="250" inputmode="numeric" value="${esc(o.delivery_fee ?? state.settings.default_fee ?? 5000)}"></div>
+    <div><label for="f_status">الحالة</label><select id="f_status">${STATUSES.map(s=>`<option value="${s.k}" ${(o.status||"new")===s.k?"selected":""}>${s.t}</option>`).join("")}</select></div>
+    <div><label for="f_pay">طريقة الدفع</label><select id="f_pay">${Object.entries(PAYS).map(([k,t])=>`<option value="${k}" ${(o.payment_method||state.settings.default_pay||"cod")===k?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div id="f_invWrap"><label for="f_inv">رقم فاتورة تسديد</label><input id="f_inv" dir="ltr" value="${esc(o.invoice_no)}" placeholder="اختياري"></div>
+    <div class="full"><label for="f_notes">ملاحظات</label><input id="f_notes" value="${esc(o.notes)}"></div>
+    <div class="full src" id="f_total"></div>
+    <div class="full actions"><button class="btn" type="submit">${edit?"حفظ التعديلات":"حفظ الطلب"}</button><button class="btn ghost" type="button" data-act="close">إلغاء</button></div>
+  </form>`);
+  const upd=()=>{ $("#f_total").innerHTML=`المجموع: <b class="num" style="color:var(--ink)">${money(Number($("#f_amount").value||0)+Number($("#f_fee").value||0))}</b>`; };
+  $("#f_amount").oninput=upd; $("#f_fee").oninput=upd; upd();
+  const payUpd=()=>$("#f_invWrap").classList.toggle("hidden",$("#f_pay").value!=="tasdid"); $("#f_pay").onchange=payUpd; payUpd();
+  $("#f_phone").onblur=()=>{ const p=normPhone($("#f_phone").value); const prev=state.orders.find(x=>normPhone(x.phone)===p&&p.length>9);
+    if(prev && !$("#f_name").value){ $("#f_name").value=prev.customer_name; $("#f_addr").value=prev.address||""; $("#f_gov").value=prev.governorate; toast("زبون سابق، عبّينا بياناته"); } };
+  $("#oForm").onsubmit=async e=>{
+    e.preventDefault();
+    const btn=e.submitter; btn.disabled=true; btn.textContent="جارِ الحفظ…";
+    const data={customer_name:$("#f_name").value.trim(),phone:$("#f_phone").value.trim(),governorate:$("#f_gov").value,source:$("#f_src").value,address:$("#f_addr").value.trim(),items:$("#f_items").value.trim(),amount:Number($("#f_amount").value||0),delivery_fee:Number($("#f_fee").value||0),status:$("#f_status").value,payment_method:$("#f_pay").value,invoice_no:$("#f_pay").value==="tasdid"?$("#f_inv").value.trim():"",notes:$("#f_notes").value.trim()};
+    if(edit) data.id=o.id;
+    try{
+      const saved=await DB.saveOrder(data);
+      if(edit){ const i=state.orders.findIndex(x=>x.id===o.id); state.orders[i]=saved; } else state.orders.unshift(saved);
+      closeModal(); toast(edit?"تم حفظ التعديلات":"تمت إضافة الطلب #"+saved.order_no); go(state.view);
+      if(!edit) orderDetail(saved.id);
+    }catch(err){ toast("ما انحفظ: "+ERRMSG(err)); btn.disabled=false; btn.textContent="حاول مرة ثانية"; }
+  };
+}
+
+function payMessage(o){
+  const s=state.settings;
+  const cod = o.payment_method!=="tasdid";
+  const tpl = cod ? (s.cod_msg || "مرحباً {الاسم} 🌸\nتم تأكيد طلبك من {المتجر}\nرقم الطلب: #{رقم_الطلب}\nالمنتجات: {المنتجات}\nالمبلغ الكلي مع التوصيل: {المبلغ}\n\nالدفع نقداً عند الاستلام للمندوب.\nراح يتصل بيك المندوب قبل الوصول.") : s.pay_msg || "مرحباً {الاسم} 🌸\nشكراً لطلبك من {المتجر}\nرقم الطلب: #{رقم_الطلب}\nالمنتجات: {المنتجات}\nالمبلغ الكلي: {المبلغ}\n\nللدفع عبر تسديد (سوبر كي):\nرقم الفاتورة: {رقم_الفاتورة}\n{رابط_الدفع}\n\nبعد الدفع راح نجهز طلبك ونرسله فوراً.";
+  return tpl.replaceAll("{الاسم}",o.customer_name||"").replaceAll("{المتجر}",s.store_name||"").replaceAll("{رقم_الطلب}",o.order_no||"").replaceAll("{المنتجات}",o.items||"").replaceAll("{المبلغ}",money(total(o))).replaceAll("{رقم_الفاتورة}",o.invoice_no||"—").replaceAll("{رابط_الدفع}",o.invoice_link||s.tasdid_link||"").trim();
+}
+
+function orderDetail(id){
+  const o=state.orders.find(x=>x.id===id); if(!o) return;
+  const wa="https://wa.me/964"+normPhone(o.phone).replace(/^0/,"")+"?text="+encodeURIComponent(payMessage(o));
+  openModal(`<h2>طلب #${esc(o.order_no)} ${badge(o.status)}<button class="x" data-act="close" aria-label="إغلاق">×</button></h2>
+  <dl class="detail">
+    <dt>الزبون</dt><dd>${esc(o.customer_name)}</dd>
+    <dt>الهاتف</dt><dd dir="ltr" style="text-align:right">${esc(o.phone)}</dd>
+    <dt>العنوان</dt><dd>${esc(o.governorate)}${o.address?" – "+esc(o.address):""}</dd>
+    <dt>المنتجات</dt><dd>${esc(o.items)}</dd>
+    <dt>المبلغ</dt><dd class="num">${money(o.amount)} + توصيل ${money(o.delivery_fee)} = ${money(total(o))}</dd>
+    <dt>المصدر</dt><dd>${esc(SOURCES[o.source]||"")}</dd>
+    <dt>الدفع</dt><dd>${PAYS[o.payment_method||"cod"]} · ${isPaid(o)?'<span class="badge st-paid">مدفوع</span>':'<span class="badge st-await">غير مدفوع</span>'}</dd>
+    <dt>التاريخ</dt><dd>${fmtDate(o.created_at)}</dd>
+    ${o.notes?`<dt>ملاحظات</dt><dd>${esc(o.notes)}</dd>`:""}
+  </dl>
+  <div><label>غيّر الحالة</label><div class="st-pick">${STATUSES.map(s=>`<button data-st="${s.k}" class="${o.status===s.k?s.c:""}" style="${o.status===s.k?"font-weight:700":""}">${s.t}</button>`).join("")}</div></div>
+  ${o.payment_method!=="tasdid"?`<div class="paybox">
+    <b>الدفع عند الاستلام</b>
+    <div>المندوب يستلم من الزبون: <b class="num">${money(total(o))}</b>. الطلب ينحسب مدفوع لما تحوله «تم التسليم».</div>
+    <label>رسالة تأكيد الطلب للزبون</label>
+    <pre id="pmsg">${esc(payMessage(o))}</pre>
+    <div class="actions"><button class="btn" data-act="copymsg">نسخ الرسالة</button><a class="btn ghost" href="${esc(wa)}" target="_blank" rel="noopener">إرسال بواتساب</a></div>
+  </div>`:`<div class="paybox">
+    <b>الدفع عبر تسديد</b>
+    <div class="form-grid"><div><label for="d_inv">رقم الفاتورة</label><input id="d_inv" dir="ltr" value="${esc(o.invoice_no)}" placeholder="من منصة تسديد"></div><div><label for="d_link">رابط الدفع (اختياري)</label><input id="d_link" dir="ltr" value="${esc(o.invoice_link)}"></div></div>
+    <button class="btn ghost" data-act="saveinv">حفظ الفاتورة وتحويل الطلب لـ«بانتظار الدفع»</button>
+    <label>رسالة الدفع الجاهزة للزبون</label>
+    <pre id="pmsg">${esc(payMessage(o))}</pre>
+    <div class="actions"><button class="btn" data-act="copymsg">نسخ الرسالة</button><a class="btn ghost" href="${esc(wa)}" target="_blank" rel="noopener">إرسال بواتساب</a></div>
+  </div>`}
+  <div class="actions"><button class="btn ghost" data-act="edit">تعديل</button><button class="btn ghost" data-act="receipt">وصل للطباعة</button><button class="btn danger" data-act="del">حذف</button></div>`);
+  $("#modalBox").dataset.id=o.id;
+}
+
+async function patchOrder(id,patch,msg){
+  const o=state.orders.find(x=>x.id===id);
+  try{ const saved=await DB.saveOrder({id,...patch}); Object.assign(o,saved); toast(msg); orderDetail(id); if(state.view!=="settings") VIEWS[state.view](); }
+  catch(e){ toast("ما انحفظ: "+ERRMSG(e)); }
+}
+
+function receipt(o){
+  const html=`<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>وصل #${esc(o.order_no)}</title><style>body{font-family:Tajawal,Arial,sans-serif;padding:24px;max-width:380px;margin:auto}h1{font-size:22px;margin:0}table{width:100%;border-collapse:collapse;margin-top:12px}td{padding:6px 0;border-bottom:1px dashed #999}td:last-child{text-align:left}.t{font-size:20px;font-weight:bold}</style></head><body><h1>${esc(state.settings.store_name||"")}</h1><p>وصل طلب #${esc(o.order_no)} – ${dayKey(o.created_at)}</p><table><tr><td>الزبون</td><td>${esc(o.customer_name)}</td></tr><tr><td>الهاتف</td><td>${esc(o.phone)}</td></tr><tr><td>العنوان</td><td>${esc(o.governorate)} ${esc(o.address)}</td></tr><tr><td>المنتجات</td><td>${esc(o.items)}</td></tr><tr><td>السعر</td><td>${money(o.amount)}</td></tr><tr><td>التوصيل</td><td>${money(o.delivery_fee)}</td></tr><tr><td class="t">المجموع</td><td class="t">${money(total(o))}</td></tr><tr><td>الدفع</td><td>${isPaid(o)?"مدفوع ✓":(o.payment_method==="tasdid"?"غير مدفوع":"عند الاستلام: "+money(total(o)))}</td></tr></table><script>print()<\/script></body></html>`;
+  const w=window.open("","_blank");
+  if(w){ w.document.write(html); w.document.close(); } else toast("المتصفح منع فتح نافذة الطباعة");
+}
+
+/* ============ الزبائن ============ */
+function viewCustomers(){
+  const map=new Map();
+  state.orders.forEach(o=>{ const k=normPhone(o.phone)||o.customer_name; const c=map.get(k)||{name:o.customer_name,phone:o.phone,gov:o.governorate,n:0,spent:0,last:o.created_at};
+    c.n++; if(o.status!=="cancel") c.spent+=total(o); if(new Date(o.created_at)>new Date(c.last)) c.last=o.created_at; map.set(k,c); });
+  const q=(state.cq||"").toLowerCase();
+  const list=[...map.values()].filter(c=>!q||(c.name+c.phone).toLowerCase().includes(q)).sort((a,b)=>b.spent-a.spent);
+  $("#view").innerHTML=`<div class="head"><h1>الزبائن</h1><span class="src">${map.size} زبون</span></div>
+  <div class="toolbar"><input id="cq" placeholder="ابحث باسم الزبون أو رقمه…" value="${esc(state.cq||"")}"></div>
+  <div class="card">${list.length?`<table class="stack"><thead><tr><th>الزبون</th><th>الهاتف</th><th>المحافظة</th><th>عدد الطلبات</th><th>مجموع المشتريات</th><th>آخر طلب</th></tr></thead><tbody>
+  ${list.map(c=>`<tr class="click" data-cust="${esc(c.phone)}"><td data-l="الزبون"><b>${esc(c.name)}</b>${c.n>1?' <span class="badge st-paid">زبون دائم</span>':""}</td><td data-l="الهاتف" dir="ltr" style="text-align:right">${esc(c.phone)}</td><td data-l="المحافظة">${esc(c.gov)}</td><td data-l="عدد الطلبات" class="num">${c.n}</td><td data-l="المشتريات" class="num">${money(c.spent)}</td><td data-l="آخر طلب" class="src">${fmtDate(c.last)}</td></tr>`).join("")}
+  </tbody></table>`:`<div class="empty"><b>ما في زبائن بعد</b>الزبائن ينضافون تلقائياً من الطلبات</div>`}</div>`;
+}
+
+/* ============ الإعدادات ============ */
+function viewSettings(){
+  const s=state.settings;
+  $("#view").innerHTML=`<div class="head"><h1>الإعدادات</h1></div>
+  <form class="card form-grid" id="sForm" style="max-width:760px">
+    <div><label for="s_name">اسم المتجر</label><input id="s_name" value="${esc(s.store_name)}"></div>
+    <div><label for="s_fee">أجور التوصيل الافتراضية (د.ع)</label><input id="s_fee" type="number" min="0" step="250" value="${esc(s.default_fee ?? 5000)}"></div>
+    <div><label for="s_pay">طريقة الدفع الافتراضية</label><select id="s_pay">${Object.entries(PAYS).map(([k,t])=>`<option value="${k}" ${(s.default_pay||"cod")===k?"selected":""}>${t}</option>`).join("")}</select></div><div></div>
+    <div class="full"><label for="s_link">رابط صفحة الدفع في تسديد (يظهر في رسالة الدفع)</label><input id="s_link" dir="ltr" value="${esc(s.tasdid_link)}" placeholder="https://..."></div>
+    <div class="full"><label for="s_cod">قالب رسالة الدفع عند الاستلام</label><textarea id="s_cod" rows="6" placeholder="اتركه فارغاً لاستخدام الرسالة الافتراضية">${esc(s.cod_msg)}</textarea></div>
+    <div class="full"><label for="s_msg">قالب رسالة الدفع بتسديد</label><textarea id="s_msg" rows="8" placeholder="اتركه فارغاً لاستخدام الرسالة الافتراضية">${esc(s.pay_msg)}</textarea>
+    <div class="src">تقدر تستخدم: {الاسم} {المتجر} {رقم_الطلب} {المنتجات} {المبلغ} {رقم_الفاتورة} {رابط_الدفع}</div></div>
+    <div class="full actions"><button class="btn">حفظ الإعدادات</button></div>
+  </form>
+  <div class="card" style="max-width:760px;margin-top:14px"><h3>الحساب</h3>
+    <div class="srow"><span>البريد</span><b dir="ltr">${esc(state.user.email)}</b></div>
+    <div class="srow"><span>الحالة</span>${LIVE?'<span class="badge st-paid">متصل بقاعدة البيانات</span>':'<span class="badge st-await">وضع تجريبي</span>'}</div>
+    <div class="srow"><span>عدد الطلبات</span><b>${state.orders.length}</b></div>
+    ${(()=>{ const i=subInfo(); if(i.demo) return ""; return `<div class="srow"><span>الاشتراك</span>${i.owner?'<span class="badge st-paid">حساب المالك</span>':!i.active?'<span class="badge st-cancel">منتهي</span>':i.trial?`<span class="badge st-await">تجربة · باقي ${i.days} يوم</span>`:`<span class="badge st-paid">فعّال لغاية ${fmtDay(i.ends)}</span>`}</div>${i.owner?"":'<div class="actions" style="margin-top:12px"><button type="button" class="btn ghost" data-act="paywall">الأسعار والاشتراك</button></div>'}`; })()}
+    ${LIVE?"":'<div class="actions" style="margin-top:12px"><button type="button" class="btn danger" data-act="resetdemo">مسح بيانات التجربة</button></div>'}
+  </div>`;
+  $("#sForm").onsubmit=async e=>{ e.preventDefault();
+    const n={...state.settings,store_name:$("#s_name").value.trim(),default_fee:Number($("#s_fee").value||0),tasdid_link:$("#s_link").value.trim(),pay_msg:$("#s_msg").value,cod_msg:$("#s_cod").value,default_pay:$("#s_pay").value};
+    try{ await DB.saveSettings(n); state.settings=n; $("#sideStore").textContent=n.store_name||state.user.email; toast("تم حفظ الإعدادات"); }catch(err){ toast("ما انحفظ: "+(err.message||err)); } };
+}
+
+const VIEWS={dash:viewDash,orders:viewOrders,customers:viewCustomers,settings:viewSettings};
+
+/* ============ الأحداث ============ */
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>setAuthMode(b.dataset.m));
+$("#authForm").onsubmit=async e=>{
+  e.preventDefault();
+  const email=$("#aEmail").value.trim(), pass=$("#aPass").value, btn=$("#authBtn");
+  btn.disabled=true; const old=btn.textContent; btn.textContent="لحظة…";
+  try{
+    if(authMode==="up"){
+      const store=$("#aStore").value.trim()||"متجري";
+      const r=await DB.signUp(email,pass,store);
+      if(LIVE && !r.session){ setAuthMode("in"); authMsg("تم إنشاء الحساب ✓ افتح بريدك واضغط رابط التفعيل، بعدها سجّل دخول.",true); }
+      else await boot();
+    } else { await DB.signIn(email,pass); await boot(); }
+  }catch(err){ authMsg(AUTH_ERR(err)); }
+  btn.disabled=false; btn.textContent=old;
+};
+$("#forgotBtn").onclick=async()=>{
+  const email=$("#aEmail").value.trim();
+  if(!email) return authMsg("اكتب بريدك أولاً وبعدها اضغط «نسيت كلمة المرور»");
+  if(!LIVE) return authMsg("بالوضع التجريبي ما نحتاج كلمة مرور، اكتب أي شي وادخل",true);
+  try{ await DB.reset(email); authMsg("أرسلنا رابط تغيير كلمة المرور لبريدك",true); }catch(err){ authMsg(AUTH_ERR(err)); }
+};
+document.querySelectorAll(".nav[data-v]").forEach(b=>b.onclick=()=>go(b.dataset.v));
+$("#logoutBtn").onclick=async()=>{ await DB.signOut(); state.user=null; state.orders=[]; showAuth(); };
+window.addEventListener("hashchange",()=>{ const v=location.hash.slice(1); if(state.user && v!==state.view && VIEWS[v]) go(v); });
+
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-act],[data-open],[data-f],[data-st],[data-cust]"); if(!t) return;
+  if(t.dataset.open){ return orderDetail(t.dataset.open); }
+  if(t.dataset.f){ state.filter=t.dataset.f; return viewOrders(); }
+  if(t.dataset.cust){ state.q=t.dataset.cust; state.filter="all"; state.src="all"; state.pay="all"; return go("orders"); }
+  const id=$("#modalBox").dataset.id;
+  const locked = !subInfo().active;
+  if(locked && (t.dataset.st || ["new","edit","del","saveinv"].includes(t.dataset.act))){ closeModal(); return paywall(); }
+  if(t.dataset.st){ const s=stObj(t.dataset.st); return patchOrder(id,{status:s.k},"صار الطلب: "+s.t); }
+  const o=state.orders.find(x=>x.id===id);
+  switch(t.dataset.act){
+    case "new": $("#modalBox").dataset.id=""; return orderForm();
+    case "paywall": return paywall();
+    case "close": return closeModal();
+    case "csv": return exportCSV();
+    case "edit": return orderForm(o);
+    case "receipt": return receipt(o);
+    case "copymsg": return copy($("#pmsg").textContent);
+    case "saveinv": { const inv=$("#d_inv").value.trim(), link=$("#d_link").value.trim();
+      const patch={invoice_no:inv,invoice_link:link}; if(inv && o.status==="new") patch.status="await";
+      return patchOrder(id,patch,"تم حفظ الفاتورة"); }
+    case "del":
+      if(t.dataset.sure!=="1"){ t.dataset.sure="1"; t.textContent="اضغط مرة ثانية للتأكيد"; return; }
+      try{ await DB.deleteOrder(id); state.orders=state.orders.filter(x=>x.id!==id); closeModal(); toast("تم حذف الطلب"); VIEWS[state.view](); }catch(err){ toast("ما انحذف: "+ERRMSG(err)); }
+      return;
+    case "resetdemo":
+      if(t.dataset.sure!=="1"){ t.dataset.sure="1"; t.textContent="متأكد؟ اضغط مرة ثانية"; return; }
+      ls.set("tl_orders",[]); state.orders=[]; toast("انمسحت بيانات التجربة"); return viewSettings();
+  }
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="q"){ state.q=e.target.value; renderOrderList(); }
+  if(e.target.id==="cq"){ state.cq=e.target.value; const pos=e.target.selectionStart; viewCustomers(); const n=$("#cq"); n.focus(); n.setSelectionRange(pos,pos); }
+});
+document.addEventListener("change",e=>{ if(e.target.id==="srcF"){ state.src=e.target.value; renderOrderList(); } if(e.target.id==="payF"){ state.pay=e.target.value; renderOrderList(); } });
+$("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") closeModal(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !$("#modal").classList.contains("hidden")) closeModal(); });
+
+if(LIVE) sb.auth.onAuthStateChange((ev)=>{ if(ev==="SIGNED_OUT"){ state.user=null; showAuth(); } });
+boot().catch(e=>{ console.error(e); showAuth(); });
 }
 </script>
 </body>
