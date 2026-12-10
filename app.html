@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>طلباتي - إدارة طلبات المتاجر</title>
+<title>بيّاع - إدارة طلبات المتاجر</title>
 <meta name="claude:search" content="منصة عربية لإدارة طلبات صفحات البيع على إنستغرام وفيسبوك. يسجل صاحب المتجر الطلبات ويتابع حالتها من الدفع إلى التسليم، مع سجل الزبائن وفواتير تسديد وإحصائيات يومية. واجهة خضراء هادئة تشبه لوحات تحكم أنظمة إدارة الطلبات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 </style>
 <section id="auth" class="hidden">
   <div class="auth-side">
-    <h1>طلباتي</h1>
+    <h1>بيّاع</h1>
     <p>كل طلبات صفحتك بمكان واحد: من رسالة الزبون إلى الدفع عبر تسديد إلى التسليم.</p>
     <ul>
       <li>✓ تسجيل الطلبات ومتابعة حالتها</li>
@@ -93,7 +93,7 @@ main{padding:28px clamp(16px,3vw,40px) 100px;max-width:1240px;width:100%}
 </style>
 <div id="app" class="hidden">
   <aside class="side">
-    <div class="brand">طلباتي</div>
+    <div class="brand">بيّاع</div>
     <div class="store-name" id="sideStore"></div>
     <button class="nav" data-v="dash"><svg class="i"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z"/></svg><span>الرئيسية</span></button>
     <button class="nav" data-v="orders"><svg class="i"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span>الطلبات</span></button>
@@ -336,7 +336,7 @@ function subInfo(){
   return {active:ends>now, trial:p<=now, days:Math.max(0,Math.ceil((ends-now)/DAYMS)), ends:new Date(ends), plan:s.plan, owner:s.plan==="owner"};
 }
 const waLink = txt => "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(txt);
-const subMsg = () => "مرحباً، أريد أشترك بمنصة طلباتي، ارسلولي فاتورة تسديد.\nبريد الحساب: "+(state.user?.email||"")+"\nالمتجر: "+(state.settings.store_name||"");
+const subMsg = () => "مرحباً، أريد أشترك بمنصة بيّاع، ارسلولي فاتورة تسديد.\nبريد الحساب: "+(state.user?.email||"")+"\nالمتجر: "+(state.settings.store_name||"");
 const fmtDay = d => d.toLocaleDateString("ar-IQ-u-nu-latn",{day:"numeric",month:"long",year:"numeric"});
 function renderSubBar(){
   const i=subInfo(), el=$("#subBar");
@@ -562,7 +562,7 @@ function viewSettings(){
     <div class="srow"><span>البريد</span><b dir="ltr">${esc(state.user.email)}</b></div>
     <div class="srow"><span>الحالة</span>${LIVE?'<span class="badge st-paid">متصل بقاعدة البيانات</span>':'<span class="badge st-await">وضع تجريبي</span>'}</div>
     <div class="srow"><span>عدد الطلبات</span><b>${state.orders.length}</b></div>
-    ${(()=>{ const i=subInfo(); if(i.demo) return ""; return `<div class="srow"><span>الاشتراك</span>${i.owner?'<span class="badge st-paid">حساب المالك</span>':!i.active?'<span class="badge st-cancel">منتهي</span>':i.trial?`<span class="badge st-await">تجربة · باقي ${i.days} يوم</span>`:`<span class="badge st-paid">فعّال لغاية ${fmtDay(i.ends)}</span>`}</div>${i.owner?"":'<div class="actions" style="margin-top:12px"><button type="button" class="btn ghost" data-act="paywall">الأسعار والاشتراك</button></div>'}`; })()}
+    ${(()=>{ const i=subInfo(); if(i.demo) return ""; return `<div class="srow"><span>الاشتراك</span>${i.owner?'<span class="badge st-paid">حساب المالك</span>':!i.active?'<span class="badge st-cancel">منتهي</span>':i.trial?`<span class="badge st-await">تجربة · باقي ${i.days} يوم</span>`:`<span class="badge st-paid">${i.plan==="gift"?"🎁 مجاني · ":""}فعّال لغاية ${fmtDay(i.ends)}</span>`}</div>${i.owner?"":'<div class="actions" style="margin-top:12px"><button type="button" class="btn ghost" data-act="paywall">الأسعار والاشتراك</button></div>'}`; })()}
     ${LIVE?"":'<div class="actions" style="margin-top:12px"><button type="button" class="btn danger" data-act="resetdemo">مسح بيانات التجربة</button></div>'}
   </div>`;
   $("#sForm").onsubmit=async e=>{ e.preventDefault();
