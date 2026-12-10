@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلباتي - نظّم طلبات صفحتك</title>
+<meta name="claude:search" content="صفحة تعريفية عربية لمنصة طلباتي، أداة لأصحاب صفحات البيع على إنستغرام وفيسبوك في العراق لتنظيم الطلبات والزبائن والدفع عند الاستلام أو عبر تسديد. فيها عرض للمميزات وطريقة العمل والأسعار والأسئلة الشائعة بتصميم أخضر هادئ، مثل صفحات هبوط منتجات SaaS.">
+<meta name="description" content="طلباتي: منصة تنظّم طلبات صفحتك على إنستغرام وفيسبوك، من رسالة الزبون إلى الدفع والتسليم. جرّبها مجاناً.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ودّي وواثق، يحچي لصاحب صفحة عراقي
+   IDEA: دفتر الطلبات الفوضوي يتحول لوحة مرتبة
+   PICTURE: لقطة حية من المنصة نفسها بالواجهة
+   COLOUR/TYPE: أخضر المنصة #0f7a55 كحقل كامل، أبيض، لمسة كهرماني؛ Tajawal
+   LAYOUT: هيرو أخضر بعرض الشاشة، أقسام بيضاء، أسعار، أسئلة، دعوة أخيرة */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1411);--soft:light-dark(#f2f7f4,#111c18);--card:light-dark(#fff,#15211c);--ink:light-dark(#10201a,#e6efe9);--mute:light-dark(#566861,#97a9a0);--line:light-dark(#e1e9e4,#24342d);--g:#0f7a55;--gd:#0a5c40;--g2:light-dark(#e3f3ec,#173328);--amber:#e8a53a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Tajawal,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:12px;font-weight:800;text-decoration:none;font-size:17px;border:0;cursor:pointer}
+.btn.w{background:#fff;color:var(--gd)}.btn.o{background:transparent;color:#fff;border:2px solid #ffffff66}.btn.g{background:var(--g);color:#fff}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--mute);max-width:620px;margin:0 0 36px}
+section{padding:clamp(56px,8vw,96px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== الهيرو ===== -->
+<style>
+.hero{background:var(--g);color:#fff;padding:0 0 clamp(48px,7vw,88px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffffff14,transparent 70%)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+.logo{font-size:28px;font-weight:800}
+.top nav{display:flex;gap:22px;align-items:center}
+.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1}
+.top .btn{min-height:44px;padding:8px 18px;font-size:15px}
+.hgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,48px);position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,5.2vw,58px);line-height:1.08;margin:0 0 18px;text-wrap:balance}
+.hero p{font-size:19px;opacity:.92;margin:0 0 28px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{margin-top:20px;font-size:15px;opacity:.85;display:flex;gap:18px;flex-wrap:wrap}
+/* لقطة المنصة */
+.shot{background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 30px 60px #00000040,0 0 0 8px #ffffff1a;padding:16px;font-size:14px}
+.shot .bar{display:flex;gap:6px;margin-bottom:12px}.shot .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px}.kpi small{color:var(--mute);display:block;font-size:12px}.kpi b{font-size:20px;white-space:nowrap}
+.kpi.on{background:var(--g);color:#fff;border-color:var(--g)}.kpi.on small{color:#ffffffcc}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 4px;border-top:1px solid var(--line)}
+.row b{font-size:14px}.row div span{color:var(--mute);font-size:12px;display:block}
+.bd{padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.b1{background:#2f6fb01f;color:#2f6fb0}.b2{background:#b7791f22;color:#b7791f}.b3{background:#7c4fc022;color:#7c4fc0}.b4{background:var(--g);color:#fff}
+.shot .note{font-size:11px;color:var(--mute);text-align:center;margin-top:8px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.top nav a{display:none}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><div class="logo">طلباتي</div><nav><a href="#features">المميزات</a><a href="#how">طريقة العمل</a><a href="#pricing">الأسعار</a><a href="#faq">الأسئلة</a><a class="btn w" href="app.html">دخول</a></nav></div>
+    <div class="hgrid">
+      <div>
+        <h1>طلبات صفحتك مرتبة، بدل ما تضيع بالرسائل</h1>
+        <p>منصة عراقية لأصحاب صفحات البيع على إنستغرام وفيسبوك. سجّل كل طلب، تابعه من التأكيد للتسليم، واعرف منو دفع ومنو بعد.</p>
+        <div class="cta"><a class="btn w" href="app.html">ابدأ تجربتك المجانية</a><a class="btn o" href="#how">شوف شلون تشتغل</a></div>
+        <div class="trust"><span>✓ بدون بطاقة دفع</span><span>✓ عربي بالكامل</span><span>✓ يشتغل على الموبايل</span></div>
+      </div>
+      <div class="shot" aria-label="لقطة من لوحة تحكم المنصة">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="kpis"><div class="kpi on"><small>طلبات اليوم</small><b>12</b></div><div class="kpi"><small>يستلم المندوب</small><b>340,000</b></div><div class="kpi"><small>بانتظار الدفع</small><b>3</b></div></div>
+        <div class="row"><div><b>زينب علي</b><span>#1042 · فستان صيفي · بغداد</span></div><span class="bd b1">جديد</span></div>
+        <div class="row"><div><b>حسين كاظم</b><span>#1041 · حقيبة جلد · البصرة</span></div><span class="bd b3">قيد التوصيل</span></div>
+        <div class="row"><div><b>مريم أحمد</b><span>#1040 · طقم عطور · النجف</span></div><span class="bd b2">بانتظار الدفع</span></div>
+        <div class="row"><div><b>علي حسن</b><span>#1039 · ساعة نسائية · كربلاء</span></div><span class="bd b4">تم التسليم</span></div>
+        <div class="note">مثال توضيحي لشكل المنصة</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== المشكلة ===== -->
+<style>
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pain{background:var(--soft);border-radius:16px;padding:24px}
+.pain .q{font-size:20px;font-weight:800;margin-bottom:8px}
+.pain p{margin:0;color:var(--mute)}
+@media(max-width:800px){.pains{grid-template-columns:1fr}}
+</style>
+<section>
+  <div class="wrap">
+    <h2>تعرف هذا الشعور؟</h2>
+    <p class="lead">أغلب أصحاب الصفحات يديرون طلباتهم بالرسائل والدفاتر وسكرين شوتات. وكل ما يزيد البيع، تزيد الفوضى.</p>
+    <div class="pains">
+      <div class="pain"><div class="q">«وين راح طلب هذا الزبون؟»</div><p>طلبات مدفونة بين مئات الرسائل بالإنستغرام والواتساب، وزبون ينتظر وما أحد رد عليه.</p></div>
+      <div class="pain"><div class="q">«منو دفع ومنو بعد؟»</div><p>ما تعرف بالضبط كم فلوس عند المندوب، وكم فاتورة تسديد بعدها ما انتدفعت.</p></div>
+      <div class="pain"><div class="q">«كم بعت هذا الأسبوع؟»</div><p>ما عندك رقم واضح لمبيعاتك، ولا تعرف منو زبائنك الدائمين حتى تهتم بيهم.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== المميزات ===== -->
+<style>
+#features{background:var(--soft)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.feat .ic{width:48px;height:48px;border-radius:12px;background:var(--g2);color:var(--g);display:grid;place-items:center;margin-bottom:14px}
+.feat svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{margin:0 0 6px;font-size:20px}.feat p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.feats{grid-template-columns:1fr}}
+</style>
+<section id="features">
+  <div class="wrap">
+    <h2>كل اللي تحتاجه لإدارة طلباتك</h2>
+    <p class="lead">بسيطة لدرجة تتعلمها بخمس دقايق، وقوية لدرجة تكفي متجر يستلم مئات الطلبات.</p>
+    <div class="feats">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg></div><h3>تسجيل الطلبات</h3><p>سجّل الطلب بثواني: الزبون، العنوان، المنتجات، السعر، وأجور التوصيل. والمجموع يتحسب وحده.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>متابعة كل حالة</h3><p>جديد، بانتظار الدفع، قيد التوصيل، تم التسليم. تعرف وين واصل كل طلب بنظرة وحدة.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h3>دفع عند الاستلام أو تسديد</h3><p>اختار طريقة الدفع لكل طلب، واعرف بالضبط كم فلوس يستلم المندوب وكم فاتورة تسديد بعدها مفتوحة.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>رسائل جاهزة للزبون</h3><p>رسالة تأكيد الطلب أو الدفع جاهزة بالاسم والمبلغ. انسخها أو ارسلها بواتساب بضغطة.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>سجل الزبائن</h3><p>كل زبون ينحفظ وحده مع عدد طلباته ومجموع مشترياته. والزبون الراجع تنعبّى بياناته تلقائياً.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 16l4-4 4 4 5-6"/></svg></div><h3>إحصائيات وتقارير</h3><p>طلبات اليوم ومبيعات الأسبوع برسم واضح، وصل طباعة لكل طلب، وتصدير لملف Excel.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== طريقة العمل ===== -->
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
+.step{position:relative;padding-top:64px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;inset-inline-start:0;width:48px;height:48px;border-radius:50%;background:var(--g);color:#fff;font-weight:800;font-size:22px;display:grid;place-items:center}
+.step h3{margin:0 0 6px;font-size:21px}.step p{margin:0;color:var(--mute)}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="how">
+  <div class="wrap">
+    <h2>تبدأ بثلاث خطوات</h2>
+    <p class="lead">ما تحتاج تنصّب أي برنامج. تفتحها من المتصفح على الحاسبة أو الموبايل.</p>
+    <div class="steps">
+      <div class="step"><h3>سوّي حسابك</h3><p>بريدك وكلمة مرور واسم متجرك. دقيقة وحدة وحسابك جاهز.</p></div>
+      <div class="step"><h3>سجّل طلباتك</h3><p>كل ما يطلب زبون من الصفحة، ضيف الطلب واختار طريقة الدفع.</p></div>
+      <div class="step"><h3>تابع لحد التسليم</h3><p>غيّر الحالة مع كل مرحلة، وارسل للزبون رسالة التأكيد، وشوف أرباحك تتجمع.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الأسعار ===== -->
+<style>
+#pricing{background:var(--soft)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.plan.best{border:2px solid var(--g);box-shadow:0 18px 40px #0f7a5522;position:relative}
+.plan.best .tag{position:absolute;top:-14px;inset-inline-start:24px;background:var(--amber);color:#3a2500;font-size:14px;font-weight:800;padding:4px 14px;border-radius:99px}
+.plan h3{margin:0;font-size:22px}
+.price{font-size:clamp(30px,3.6vw,40px);font-weight:800;line-height:1;white-space:nowrap}.price small{font-size:16px;color:var(--mute);font-weight:500}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;flex:1}
+.plan li::before{content:"✓";color:var(--g);font-weight:800;margin-inline-end:8px}
+.plan li.soon{color:var(--mute)}.plan li.soon::before{content:"⏳"}
+.plan .btn{width:100%}
+.plan .btn.line{background:var(--g2);color:var(--g)}
+@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:480px}}
+</style>
+<section id="pricing">
+  <div class="wrap">
+    <h2>أسعار واضحة، وتجربة مجانية</h2>
+    <p class="lead">جرّب كل المميزات 14 يوم مجاناً. إذا عجبتك، اشترك بالباقة اللي تناسب حجم متجرك.</p>
+    <div class="plans">
+      <div class="plan"><h3>تجربة مجانية</h3><div class="price">0 <small>د.ع / 14 يوم</small></div>
+        <ul><li>كل المميزات مفتوحة</li><li>طلبات بدون حد</li><li>بدون بطاقة دفع</li></ul>
+        <a class="btn line" href="app.html">ابدأ الآن</a></div>
+      <div class="plan best"><span class="tag">الأكثر طلباً</span><h3>شهري</h3><div class="price">15,000 <small>د.ع / شهر</small></div>
+        <ul><li>طلبات وزبائن بدون حد</li><li>دفع عند الاستلام وتسديد</li><li>إحصائيات وتصدير Excel</li><li>دعم عبر واتساب</li><li class="soon">حسابات موظفين (قريباً)</li></ul>
+        <a class="btn g" href="app.html">اشترك بعد التجربة</a></div>
+      <div class="plan"><h3>سنوي</h3><div class="price">150,000 <small>د.ع / سنة</small></div>
+        <ul><li>كل مميزات الشهري</li><li>توفّر شهرين كاملين</li><li>أولوية بالدعم</li></ul>
+        <a class="btn line" href="app.html">ابدأ بالتجربة</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الأسئلة ===== -->
+<style>
+.faq{max-width:800px;display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:14px;padding:0 20px;background:var(--card)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--g);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--mute)}
+</style>
+<section id="faq">
+  <div class="wrap">
+    <h2>أسئلة شائعة</h2>
+    <p class="lead">إذا عندك سؤال ثاني، تواصل ويانا وراح نجاوبك.</p>
+    <div class="faq">
+      <details><summary>هل أحتاج خبرة بالكمبيوتر؟</summary><p>لا. إذا تعرف تستخدم إنستغرام، تعرف تستخدم طلباتي. كل شي بالعربي وواضح.</p></details>
+      <details><summary>هل تشتغل على الموبايل؟</summary><p>إي، تفتحها من متصفح الموبايل أو الحاسبة وتشتغل بنفس الشكل، بدون تنصيب أي تطبيق.</p></details>
+      <details><summary>بياناتي آمنة؟</summary><p>كل متجر يشوف بياناته فقط. البيانات محفوظة على خوادم سحابية محمية، وما أحد غيرك يقدر يوصلها.</p></details>
+      <details><summary>شلون الزبون يدفع؟</summary><p>أنت تختار لكل طلب: دفع نقدي عند الاستلام للمندوب، أو عبر فاتورة تسديد يدفعها الزبون من تطبيق سوبر كي.</p></details>
+      <details><summary>شنو يصير بعد التجربة المجانية؟</summary><p>إذا عجبتك، تشترك بالباقة الشهرية أو السنوية. وإذا لا، ما تدفع شي وما يُسحب منك أي مبلغ.</p></details>
+      <details><summary>أقدر أطلع طلباتي من المنصة؟</summary><p>إي، بأي وقت تقدر تصدّر كل طلباتك لملف Excel.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الدعوة الأخيرة ===== -->
+<style>
+.final{background:var(--g);color:#fff;text-align:center}
+.final h2{color:#fff}.final p{opacity:.9;margin:0 auto 28px;max-width:560px}
+.final .cta{justify-content:center}
+footer{padding:28px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="final">
+  <div class="wrap">
+    <h2>جاهز ترتّب طلبات صفحتك؟</h2>
+    <p>ابدأ تجربتك المجانية اليوم. 14 يوم، كل المميزات، بدون أي التزام.</p>
+    <div class="cta"><a class="btn w" href="app.html">ابدأ مجاناً</a><a class="btn o" id="wa" href="#" target="_blank" rel="noopener">تواصل ويانا بواتساب</a></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> طلباتي. صُنعت في العراق.</span><a href="app.html">دخول أصحاب المتاجر</a></div></footer>
+
+<script>
+{
+  // رقم واتساب للتواصل (اكتبه بدون صفر وبدون +، مثال: 9647701234567)
+  const WHATSAPP = "9647812236822";
+  const wa = document.getElementById("wa");
+  if (WHATSAPP) wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("مرحباً، أريد أعرف أكثر عن منصة طلباتي");
+  else wa.remove();
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
